@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhafa Rayhan Al-Daffa | Cyberpunk TKJ Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#060512',
+                            surface: '#0d0a1f',
+                            card: 'rgba(18, 13, 38, 0.72)',
+                            blue: '#00e5ff',
+                            pink: '#ff2a85',
+                            yellow: '#facc15',
+                            orange: '#ff6b00',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'slide-in': 'slideReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                        'modal-enter': 'modalSlideIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        slideReveal: {
+                            '0%': { opacity: '0', transform: 'translateY(26px) scale(0.985)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+                        },
+                        modalSlideIn: {
+                            '0%': { opacity: '0', transform: 'translateY(18px) scale(0.96)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Cyberpunk Biru - Pink - Kuning - Jingga Theme */
+        body {
+            background-color: #060512;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        .cyber-grid {
+            background-size: 44px 44px;
+            background-image:
+                linear-gradient(to right, rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 42, 133, 0.06) 1px, transparent 1px);
+        }
+
+        .glass-card {
+            background: rgba(16, 12, 34, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(0, 229, 255, 0.18);
+            box-shadow: 0 8px 32px 0 rgba(5, 3, 15, 0.65);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 42, 133, 0.55);
+            box-shadow: 0 12px 36px -6px rgba(0, 229, 255, 0.18), 0 10px 28px -6px rgba(255, 107, 0, 0.22);
+            transform: translateY(-4px);
+        }
+
+        .cyber-gradient-text {
+            background: linear-gradient(120deg, #00e5ff 0%, #ff2a85 38%, #facc15 72%, #ff6b00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cyber-border-glow {
+            position: relative;
+        }
+        .cyber-border-glow::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.65), rgba(255, 42, 133, 0.6), rgba(250, 204, 21, 0.55), rgba(255, 107, 0, 0.65));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        /* Smooth Slide Section Transition */
+        .slide-section {
+            opacity: 0;
+            transform: translateY(28px) scale(0.985);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .slide-section.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Smooth Slide Progress Bar on Top */
+        #scroll-slide-bar {
+            transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            background: linear-gradient(90deg, #00e5ff, #ff2a85, #facc15, #ff6b00);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060512;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00e5ff, #ff2a85, #ff6b00);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="cyber-grid selection:bg-[#ff2a85]/30 selection:text-[#facc15] antialiased">
+
+    <!-- Top Smooth Slide Indicator Bar -->
+    <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-slate-900/60 pointer-events-none">
+        <div id="scroll-slide-bar" class="h-full w-0 shadow-[0_0_12px_rgba(255,42,133,0.7)]"></div>
+    </div>
+
+    <!-- Ambient Cyberpunk Background Glow Orbs (Biru, Pink, Kuning, Jingga) -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-[#00e5ff]/15 rounded-full blur-[125px] animate-pulse-slow"></div>
+        <div class="absolute top-1/4 -right-32 w-[28rem] h-[28rem] bg-[#ff2a85]/15 rounded-full blur-[130px] animate-pulse-slow"></div>
+        <div class="absolute top-2/3 left-1/4 w-96 h-96 bg-[#facc15]/10 rounded-full blur-[135px]"></div>
+        <div class="absolute -bottom-24 right-1/4 w-96 h-96 bg-[#ff6b00]/15 rounded-full blur-[125px] animate-pulse-slow"></div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 1. NAVBAR -->
+    <header class="sticky top-0 z-40 w-full bg-[#060512]/85 backdrop-blur-xl border-b border-[#ff2a85]/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo Monogram -->
+                <a href="#hero-slide" class="nav-slide-link flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00e5ff]/20 via-[#ff2a85]/20 to-[#ff6b00]/20 border border-[#00e5ff]/50 flex items-center justify-center shadow-[0_0_15px_rgba(0,229,255,0.25)] group-hover:shadow-[0_0_24px_rgba(255,42,133,0.5)] transition-all">
+                        <span class="font-mono font-bold text-sm tracking-tighter text-[#facc15] group-hover:text-white">RRA</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-mono font-bold text-sm sm:text-base tracking-wider text-white">
+                            RRA <span class="text-[#00e5ff]">//</span> <span class="text-[#ff2a85]">CP_TKJ</span>
+                        </span>
+                        <span class="text-[10px] font-mono text-[#ff9e44] hidden sm:block">CYBERPUNK_NET_GRID</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="#tentang" class="nav-slide-link hover:text-[#00e5ff] transition-colors">Tentang</a>
+                    <a href="#keahlian" class="nav-slide-link hover:text-[#ff2a85] transition-colors">Keahlian</a>
+                    <a href="#proyek" class="nav-slide-link hover:text-[#facc15] transition-colors">Proyek & IoT</a>
+                    <a href="#sertifikasi" class="nav-slide-link hover:text-[#ff6b00] transition-colors">Sertifikasi</a>
+                    <a href="#pendidikan" class="nav-slide-link hover:text-[#00e5ff] transition-colors">Pendidikan</a>
+                    <a href="#kontak" class="nav-slide-link hover:text-[#ff2a85] transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu Navigasi" class="md:hidden p-2.5 rounded-xl bg-slate-900/90 border border-[#ff2a85]/40 text-[#00e5ff] hover:text-white transition">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#09071a]/95 backdrop-blur-xl border-b border-[#ff2a85]/25 px-4 py-3 space-y-1">
+            <a href="#tentang" class="nav-slide-link mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-[#00e5ff]/10 hover:text-[#00e5ff] transition">Tentang & Data Diri</a>
+            <a href="#keahlian" class="nav-slide-link mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-[#ff2a85]/10 hover:text-[#ff2a85] transition">Hard Skill & Soft Skill</a>
+            <a href="#proyek" class="nav-slide-link mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-[#facc15]/10 hover:text-[#facc15] transition">Proyek Jaringan & Arduino</a>
+            <a href="#sertifikasi" class="nav-slide-link mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-[#ff6b00]/10 hover:text-[#ff6b00] transition">Sertifikasi (4)</a>
+            <a href="#pendidikan" class="nav-slide-link mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-[#00e5ff]/10 hover:text-[#00e5ff] transition">Riwayat Pendidikan</a>
+            <a href="#kontak" class="nav-slide-link mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-[#ff2a85]/10 hover:text-[#ff2a85] transition">Kontak</a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+        <!-- 2. HERO SECTION -->
+        <section id="hero-slide" class="slide-section is-visible pt-12 pb-20 md:pt-20 md:pb-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Column: Intro & CTA -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#00e5ff]/15 via-[#ff2a85]/15 to-[#ff6b00]/15 border border-[#ff2a85]/40 text-xs sm:text-sm font-mono text-[#facc15]">
+                        <i data-lucide="cpu" class="w-4 h-4 text-[#00e5ff]"></i>
+                        <span>Teknik Komputer dan Jaringan • Cyberpunk Network & IoT</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <p class="text-sm sm:text-base font-mono text-[#ff2a85] tracking-wide">
+                            &gt; Halo, saya <span class="text-[#00e5ff] font-semibold">Rafa</span> — Kelas 11 SMK Plus Pelita Nusantara
+                        </p>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+                            Rhafa Rayhan <br class="hidden sm:block">
+                            <span class="cyber-gradient-text">Al-Daffa</span>
+                        </h1>
+                    </div>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Siswa kelas 11 jurusan <span class="text-[#00e5ff] font-medium">Teknik Komputer dan Jaringan</span> yang memiliki minat besar pada infrastruktur jaringan dan pemrograman mikrokontroler. Berpengalaman dalam instalasi, konfigurasi, dan troubleshooting jaringan komputer (<span class="text-[#ff2a85] font-medium">Cisco Packet Tracer, VLAN, DHCP & Web Server Debian</span>) serta pemrograman <span class="text-[#facc15] font-medium">Arduino</span>.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#proyek" class="nav-slide-link inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-[#00e5ff] via-[#facc15] to-[#ff6b00] hover:brightness-110 shadow-[0_0_25px_rgba(255,107,0,0.35)] transition-all active:scale-95">
+                            <i data-lucide="terminal" class="w-5 h-5"></i>
+                            <span>Lihat Proyek & Lab</span>
+                        </a>
+                        <a href="#kontak" class="nav-slide-link inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-white bg-slate-900/85 hover:bg-slate-800/90 border border-[#ff2a85]/50 hover:border-[#00e5ff]/70 shadow-[0_0_20px_rgba(255,42,133,0.2)] transition-all active:scale-95">
+                            <i data-lucide="send" class="w-4 h-4 text-[#ff2a85]"></i>
+                            <span>Hubungi Saya</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Tech Badges -->
+                    <div class="pt-4 flex flex-wrap items-center gap-2.5 text-xs font-mono">
+                        <span class="px-3 py-1 rounded-lg bg-slate-900/85 border border-[#00e5ff]/30 text-[#00e5ff]">#CiscoPacketTracer</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-900/85 border border-[#ff2a85]/30 text-[#ff2a85]">#DebianServer</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-900/85 border border-[#facc15]/30 text-[#facc15]">#VLAN_DHCP_Web</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-900/85 border border-[#ff6b00]/30 text-[#ff8a3d]">#Arduino_HC05</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-900/85 border border-[#00e5ff]/30 text-sky-300">#FiberOptic</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Terminal Widget -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card cyber-border-glow rounded-2xl overflow-hidden shadow-2xl animate-float">
+                        <!-- Terminal Header -->
+                        <div class="bg-[#0b081d] px-4 py-3 border-b border-slate-800/90 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-[#ff2a85]"></span>
+                                <span class="w-3 h-3 rounded-full bg-[#facc15]"></span>
+                                <span class="w-3 h-3 rounded-full bg-[#00e5ff]"></span>
+                            </div>
+                            <span class="font-mono text-xs text-slate-400">rafa@cp-pelita:~ (bash)</span>
+                            <button id="clear-terminal-btn" type="button" title="Bersihkan Terminal" class="text-xs font-mono text-slate-400 hover:text-[#facc15] transition">
+                                clear
+                            </button>
+                        </div>
+
+                        <!-- Terminal Body -->
+                        <div id="terminal-output" class="p-4 sm:p-5 font-mono text-xs sm:text-sm space-y-3 h-72 sm:h-80 overflow-y-auto bg-[#070514]/95 text-slate-300">
+                            <div>
+                                <p class="text-[#00e5ff]">rafa@cp-pelita:~$ <span class="text-[#facc15]">whoami</span></p>
+                                <p class="text-slate-300 mt-1">Rhafa Rayhan Al-Daffa — Kelas 11 TKJ @ SMK Plus Pelita Nusantara (Citeureup, Bogor)</p>
+                            </div>
+                            <div>
+                                <p class="text-[#00e5ff]">rafa@cp-pelita:~$ <span class="text-[#facc15]">skills</span></p>
+                                <p class="text-[#ff7ab2] mt-1">[NET] Cisco Packet Tracer, VLAN, DHCP & Web Server Debian<br>[PHY] Crimping UTP/RJ45 & Instalasi Fiber Optic<br>[IOT] Pemrograman Arduino (Traffic Light & Bluetooth HC-05)</p>
+                            </div>
+                            <div>
+                                <p class="text-[#00e5ff]">rafa@cp-pelita:~$ <span class="text-[#facc15]">certs</span></p>
+                                <p class="text-[#ff9e44] mt-1">4 Sertifikasi Aktif: KKA (2025), Cyber Security ID-Networkers (2026), Murid Nasional Keuangan (2026), Gemini Certified Student (2026).</p>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Command Quick-Buttons & Input -->
+                        <div class="bg-[#0b081d] p-3 border-t border-slate-800/90 space-y-2.5">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="text-[11px] font-mono text-slate-500 self-center mr-1">Klik:</span>
+                                <button type="button" data-cmd="whoami" class="term-cmd-btn px-2.5 py-1 rounded-lg bg-[#00e5ff]/10 hover:bg-[#00e5ff]/25 border border-[#00e5ff]/35 text-[11px] font-mono text-[#00e5ff] transition">whoami</button>
+                                <button type="button" data-cmd="skills" class="term-cmd-btn px-2.5 py-1 rounded-lg bg-[#ff2a85]/10 hover:bg-[#ff2a85]/25 border border-[#ff2a85]/35 text-[11px] font-mono text-[#ff6ba8] transition">skills</button>
+                                <button type="button" data-cmd="certs" class="term-cmd-btn px-2.5 py-1 rounded-lg bg-[#facc15]/10 hover:bg-[#facc15]/25 border border-[#facc15]/35 text-[11px] font-mono text-[#facc15] transition">certs</button>
+                                <button type="button" data-cmd="edu" class="term-cmd-btn px-2.5 py-1 rounded-lg bg-[#ff6b00]/10 hover:bg-[#ff6b00]/25 border border-[#ff6b00]/35 text-[11px] font-mono text-[#ff8a3d] transition">edu</button>
+                                <button type="button" data-cmd="contact" class="term-cmd-btn px-2.5 py-1 rounded-lg bg-[#00e5ff]/10 hover:bg-[#00e5ff]/25 border border-[#00e5ff]/35 text-[11px] font-mono text-[#00e5ff] transition">contact</button>
+                            </div>
+                            <form id="terminal-form" class="flex items-center gap-2 bg-[#05030f] px-3 py-2 rounded-xl border border-slate-800 focus-within:border-[#ff2a85]/60">
+                                <span class="font-mono text-xs text-[#facc15] font-bold">$</span>
+                                <input id="terminal-input" type="text" autocomplete="off" placeholder="Ketik: whoami, skills, certs, edu, projects, contact, clear..." class="w-full bg-transparent text-xs font-mono text-white placeholder-slate-500 focus:outline-none">
+                                <button type="submit" class="text-xs font-mono text-[#00e5ff] hover:text-[#facc15] px-2">Enter</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TENTANG SAYA & DATA DIRI LENGKAP -->
+        <section id="tentang" class="slide-section py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-800/60">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Left Profile Avatar Card & Data Diri -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card cyber-border-glow p-6 sm:p-7 rounded-2xl space-y-6">
+                        <!-- Avatar with Optional Local Photo Upload -->
+                        <div class="flex flex-col items-center text-center gap-3">
+                            <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl p-1 bg-gradient-to-br from-[#00e5ff] via-[#ff2a85] to-[#ff6b00] shadow-[0_0_30px_rgba(255,42,133,0.35)] overflow-hidden">
+                                <div id="avatar-container" class="w-full h-full rounded-xl bg-[#09071a] flex items-center justify-center overflow-hidden relative">
+                                    <!-- Default Cyber Vector Avatar -->
+                                    <div id="default-avatar" class="flex flex-col items-center justify-center w-full h-full bg-gradient-to-b from-[#0a162e] via-[#1c0c2e] to-[#261116]">
+                                        <svg class="w-16 h-16 text-[#00e5ff] mb-1" viewBox="0 0 64 64" fill="none">
+                                            <circle cx="32" cy="24" r="12" stroke="currentColor" stroke-width="2.5"/>
+                                            <path d="M12 54C12 43.5066 20.9543 35 32 35C43.0457 35 52 43.5066 52 54" stroke="#ff2a85" stroke-width="2.5" stroke-linecap="round"/>
+                                            <path d="M22 22L26 25L22 28M42 22L38 25L42 28" stroke="#facc15" stroke-width="1.5" stroke-linecap="round"/>
+                                        </svg>
+                                        <span class="font-mono text-xs font-bold tracking-widest text-[#facc15]">RRA // CP</span>
+                                    </div>
+                                    <img id="uploaded-avatar-img" src="" alt="Foto Profil Rhafa Rayhan Al-Daffa" class="hidden w-full h-full object-cover object-top">
+                                </div>
+                            </div>
+
+                            <label for="avatar-upload-input" title="Ganti dengan Pas Foto Anda" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-[#ff2a85]/20 border border-[#00e5ff]/40 text-[11px] font-mono text-[#00e5ff] transition">
+                                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                                <span>Pasang Pas Foto</span>
+                            </label>
+                            <input type="file" id="avatar-upload-input" accept="image/*" class="hidden">
+
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Rhafa Rayhan Al-Daffa</h3>
+                                <p class="text-xs font-mono text-[#facc15] mt-1">SMK Plus Pelita Nusantara • Kelas 11 TKJ</p>
+                            </div>
+                        </div>
+
+                        <!-- Data Diri Autentik dari CV -->
+                        <div class="border-t border-slate-800/80 pt-5 space-y-3 text-xs sm:text-sm">
+                            <div class="flex items-center justify-between py-1.5 border-b border-slate-800/50">
+                                <span class="font-mono text-slate-400 flex items-center gap-2"><i data-lucide="calendar" class="w-4 h-4 text-[#00e5ff]"></i> TTL</span>
+                                <span class="text-slate-200 font-medium">Bogor, 20-04-2010</span>
+                            </div>
+                            <div class="flex items-center justify-between py-1.5 border-b border-slate-800/50">
+                                <span class="font-mono text-slate-400 flex items-center gap-2"><i data-lucide="user" class="w-4 h-4 text-[#ff2a85]"></i> Jenis Kelamin</span>
+                                <span class="text-slate-200 font-medium">Laki-Laki</span>
+                            </div>
+                            <div class="flex items-center justify-between py-1.5 border-b border-slate-800/50">
+                                <span class="font-mono text-slate-400 flex items-center gap-2"><i data-lucide="badge-check" class="w-4 h-4 text-[#facc15]"></i> Status</span>
+                                <span class="text-slate-200 font-medium">Pelajar (2025–2028)</span>
+                            </div>
+                            <div class="flex items-center justify-between py-1.5 border-b border-slate-800/50">
+                                <span class="font-mono text-slate-400 flex items-center gap-2"><i data-lucide="flag" class="w-4 h-4 text-[#ff6b00]"></i> Kewarganegaraan</span>
+                                <span class="text-slate-200 font-medium">Indonesia</span>
+                            </div>
+                            <div class="flex items-start justify-between gap-4 py-1.5">
+                                <span class="font-mono text-slate-400 flex items-center gap-2 shrink-0"><i data-lucide="map-pin" class="w-4 h-4 text-[#ff2a85]"></i> Alamat</span>
+                                <span class="text-slate-200 font-medium text-right">Citeureup, Karang Asem Timur 01/05 No 38</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Profile Summary & 4 Highlights -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#00e5ff]">
+                            <span class="w-8 h-[2px] bg-gradient-to-r from-[#00e5ff] via-[#ff2a85] to-[#ff6b00]"></span>
+                            <span>01 // Tentang Saya</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight">
+                            Infrastruktur Jaringan & <span class="cyber-gradient-text">Pemrograman Mikrokontroler</span>
+                        </h2>
+                        <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+                            Saya adalah siswa kelas 11 <strong class="text-white">SMK Plus Pelita Nusantara</strong> jurusan <strong class="text-[#00e5ff]">Teknik Komputer dan Jaringan</strong> yang memiliki minat besar pada infrastruktur jaringan dan pemrograman mikrokontroler.
+                        </p>
+                        <p class="text-slate-400 leading-relaxed text-sm sm:text-base">
+                            Berpengalaman dalam melakukan instalasi, konfigurasi, dan troubleshooting jaringan komputer, mulai dari simulasi menggunakan <strong class="text-[#ff2a85]">Cisco Packet Tracer</strong>, konfigurasi <strong class="text-[#facc15]">VLAN, DHCP Server, hingga Web Server pada Debian</strong>, instalasi fisik kabel UTP maupun Fiber Optic, serta pemrograman <strong class="text-[#ff8a3d]">Arduino</strong>.
+                        </p>
+                    </div>
+
+                    <!-- 4 Highlight Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="glass-card p-5 rounded-2xl space-y-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-[#00e5ff]/15 border border-[#00e5ff]/35 flex items-center justify-center text-[#00e5ff]">
+                                <i data-lucide="network" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">VLAN & Cisco Simulation</h3>
+                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                Perancangan segmentasi VLAN, routing, serta simulasi arsitektur jaringan menggunakan Cisco Packet Tracer.
+                            </p>
+                        </div>
+
+                        <div class="glass-card p-5 rounded-2xl space-y-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-[#ff2a85]/15 border border-[#ff2a85]/35 flex items-center justify-center text-[#ff2a85]">
+                                <i data-lucide="server" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Debian Linux Server</h3>
+                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                Instalasi dan konfigurasi layanan DHCP Server serta Web Server berbasis Linux Debian CLI secara terstruktur.
+                            </p>
+                        </div>
+
+                        <div class="glass-card p-5 rounded-2xl space-y-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-[#facc15]/15 border border-[#facc15]/35 flex items-center justify-center text-[#facc15]">
+                                <i data-lucide="cpu" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Pemrograman Arduino</h3>
+                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                Pengembangan sistem otomatis lampu lalu lintas dan kendali perangkat LED nirkabel via Bluetooth HC-05.
+                            </p>
+                        </div>
+
+                        <div class="glass-card p-5 rounded-2xl space-y-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-[#ff6b00]/15 border border-[#ff6b00]/35 flex items-center justify-center text-[#ff6b00]">
+                                <i data-lucide="cable" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">UTP/RJ45 & Fiber Optic</h3>
+                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                Crimping kabel UTP/RJ45, instalasi jaringan Fiber Optic, serta troubleshooting konektivitas fisik jaringan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. HARD SKILL & SOFT SKILL -->
+        <section id="keahlian" class="slide-section py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-800/60">
+            <div class="text-center max-w-3xl mx-auto space-y-3 mb-14">
+                <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#ff2a85]">
+                    <span>02 // Kompetensi & Keahlian</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white">
+                    Hard Skill & <span class="cyber-gradient-text">Soft Skill</span>
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Keterampilan teknis di bidang jaringan komputer dan mikrokontroler yang didukung sikap kerja profesional.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+                <!-- Left 8 Cols: Hard Skills -->
+                <div class="lg:col-span-8 glass-card p-6 sm:p-7 rounded-2xl space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 rounded-xl bg-[#00e5ff]/15 text-[#00e5ff] border border-[#00e5ff]/35">
+                                <i data-lucide="terminal-square" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Hard Skill Teknis</h3>
+                                <p class="text-xs font-mono text-[#facc15]">Networking, Server Admin, Fiber Optic & Arduino</p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-lg bg-[#ff2a85]/15 text-[#ff7ab2] font-mono text-xs border border-[#ff2a85]/30">5 Core Competencies</span>
+                    </div>
+
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5">
+                                <span class="text-slate-200 font-medium">Instalasi dan Konfigurasi Jaringan Komputer (VLAN, DHCP Server, Web Server Debian)</span>
+                                <span class="font-mono text-xs text-[#00e5ff]">90%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-[#00e5ff] to-[#ff2a85] rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5">
+                                <span class="text-slate-200 font-medium">Simulasi Jaringan Cisco Packet Tracer</span>
+                                <span class="font-mono text-xs text-[#facc15]">92%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-[#00e5ff] via-[#facc15] to-[#ff6b00] rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5">
+                                <span class="text-slate-200 font-medium">Crimping Kabel UTP/RJ45 & Instalasi Jaringan Fiber Optic</span>
+                                <span class="font-mono text-xs text-[#ff6b00]">94%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-[#ff2a85] via-[#facc15] to-[#ff6b00] rounded-full" style="width: 94%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5">
+                                <span class="text-slate-200 font-medium">Pemrograman Arduino (Lampu Lalu Lintas & LED via Bluetooth HC-05)</span>
+                                <span class="font-mono text-xs text-[#ff2a85]">88%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-[#ff2a85] to-[#00e5ff] rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5">
+                                <span class="text-slate-200 font-medium">Troubleshooting Jaringan & Diagnosa Konektivitas</span>
+                                <span class="font-mono text-xs text-[#facc15]">90%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-[#00e5ff] to-[#ff6b00] rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 4 Cols: Soft Skills -->
+                <div class="lg:col-span-4 glass-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between space-y-6">
+                    <div class="space-y-5">
+                        <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+                            <div class="p-2.5 rounded-xl bg-[#ff2a85]/15 text-[#ff2a85] border border-[#ff2a85]/35">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Soft Skill</h3>
+                                <p class="text-xs font-mono text-[#facc15]">Etos & Budaya Kerja</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-[#00e5ff]/25 flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-[#00e5ff]/15 text-[#00e5ff] flex items-center justify-center shrink-0">
+                                    <i data-lucide="message-square" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Komunikasi</p>
+                                    <p class="text-xs text-slate-400">Penyampaian laporan teknis yang jelas & efektif</p>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-[#ff2a85]/25 flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-[#ff2a85]/15 text-[#ff2a85] flex items-center justify-center shrink-0">
+                                    <i data-lucide="handshake" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Kerja Sama Tim</p>
+                                    <p class="text-xs text-slate-400">Kolaborasi solid saat instalasi & proyek lab</p>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-[#facc15]/25 flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-[#facc15]/15 text-[#facc15] flex items-center justify-center shrink-0">
+                                    <i data-lucide="clock" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Disiplin</p>
+                                    <p class="text-xs text-slate-400">Patuh pada SOP, K3LH, dan ketepatan waktu</p>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-[#ff6b00]/25 flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-[#ff6b00]/15 text-[#ff6b00] flex items-center justify-center shrink-0">
+                                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Tanggung Jawab</p>
+                                    <p class="text-xs text-slate-400">Menyelesaikan tugas dan troubleshooting tuntas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PROYEK PRAKTIKUM & MIKROKONTROLER -->
+        <section id="proyek" class="slide-section py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-800/60">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div class="space-y-3">
+                    <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#facc15]">
+                        <span class="w-8 h-[2px] bg-gradient-to-r from-[#facc15] via-[#ff6b00] to-[#ff2a85]"></span>
+                        <span>03 // Praktikum & Lab Showcase</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white">
+                        Proyek Jaringan & <span class="cyber-gradient-text">Mikrokontroler</span>
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
+                        Klik pada kartu proyek untuk melihat rincian langkah konfigurasi, perangkat/komponen yang digunakan, dan hasil pengujian.
+                    </p>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="project-filters">
+                    <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-gradient-to-r from-[#00e5ff] via-[#ff2a85] to-[#ff6b00] text-white shadow-[0_0_18px_rgba(255,42,133,0.35)] transition">
+                        Semua (5)
+                    </button>
+                    <button type="button" data-filter="network" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-medium bg-slate-900/90 text-slate-300 border border-slate-700/80 hover:border-[#00e5ff]/60 transition">
+                        Networking & Server
+                    </button>
+                    <button type="button" data-filter="fiber" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-medium bg-slate-900/90 text-slate-300 border border-slate-700/80 hover:border-[#ff6b00]/60 transition">
+                        Fiber & Kabel
+                    </button>
+                    <button type="button" data-filter="iot" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-medium bg-slate-900/90 text-slate-300 border border-slate-700/80 hover:border-[#facc15]/60 transition">
+                        Mikrokontroler / IoT
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1: Debian Server -->
+                <article data-category="network" data-project-id="0" class="project-card glass-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-40 bg-gradient-to-br from-[#1d0b2e] via-[#0c1a33] to-[#261214] border-b border-slate-800/80 p-5 flex items-center justify-between overflow-hidden">
+                            <div class="z-10 space-y-2">
+                                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-mono bg-[#00e5ff]/15 text-[#00e5ff] border border-[#00e5ff]/35">
+                                    NETWORKING & SERVER
+                                </span>
+                                <p class="font-mono text-xs text-slate-300">VLAN • DHCP • Web Server</p>
+                            </div>
+                            <svg class="w-28 h-28 text-[#00e5ff]/30 group-hover:text-[#ff2a85]/55 group-hover:scale-105 transition-all duration-500" viewBox="0 0 120 120" fill="none">
+                                <rect x="24" y="20" width="72" height="24" rx="5" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="36" cy="32" r="3" fill="#facc15"/>
+                                <rect x="24" y="50" width="72" height="24" rx="5" stroke="#ff2a85" stroke-width="2"/>
+                                <circle cx="36" cy="62" r="3" fill="#00e5ff"/>
+                                <rect x="24" y="80" width="72" height="24" rx="5" stroke="#ff6b00" stroke-width="2"/>
+                                <circle cx="36" cy="92" r="3" fill="#facc15"/>
+                            </svg>
+                        </div>
+
+                        <div class="p-5 space-y-2.5">
+                            <h3 class="text-lg font-bold text-white group-hover:text-[#00e5ff] transition-colors">
+                                Konfigurasi VLAN, DHCP Server & Web Server pada Debian
+                            </h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Pembangunan layanan server Linux Debian mencakup segmentasi jaringan VLAN, distribusi IP otomatis via ISC-DHCP-Server, serta hosting Web Server lokal.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-slate-800/60 mt-2">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-900 text-[#00e5ff] border border-slate-800">Debian</span>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-900 text-[#facc15] border border-slate-800">DHCP</span>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-900 text-[#ff7ab2] border border-slate-800">Apache/Nginx</span>
+                        </div>
+                        <span class="inline-flex items-center gap-1 text-xs font-mono text-[#00e5ff] group-hover:translate-x-1 transition-transform">
+                            Detail <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- Project 2: Cisco Packet Tracer -->
+                <article data-category="network" data-project-id="1" class="project-card glass-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-40 bg-gradient-to-br from-[#091933] via-[#1c0c2e] to-[#29140e] border-b border-slate-800/80 p-5 flex items-center justify-between overflow-hidden">
+                            <div class="z-10 space-y-2">
+                                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-mono bg-[#ff2a85]/15 text-[#ff6ba8] border border-[#ff2a85]/35">
+                                    NETWORKING & SERVER
+                                </span>
+                                <p class="font-mono text-xs text-slate-300">Cisco Packet Tracer • VLAN</p>
+                            </div>
+                            <svg class="w-28 h-28 text-[#ff2a85]/30 group-hover:text-[#00e5ff]/55 group-hover:scale-105 transition-all duration-500" viewBox="0 0 120 120" fill="none">
+                                <rect x="42" y="14" width="36" height="22" rx="5" stroke="#00e5ff" stroke-width="2"/>
+                                <line x1="60" y1="36" x2="60" y2="58" stroke="#facc15" stroke-width="2"/>
+                                <line x1="22" y1="58" x2="98" y2="58" stroke="#ff2a85" stroke-width="2"/>
+                                <rect x="8" y="78" width="28" height="22" rx="4" stroke="#ff2a85" stroke-width="2"/>
+                                <rect x="46" y="78" width="28" height="22" rx="4" stroke="#facc15" stroke-width="2"/>
+                                <rect x="84" y="78" width="28" height="22" rx="4" stroke="#00e5ff" stroke-width="2"/>
+                            </svg>
+                        </div>
+
+                        <div class="p-5 space-y-2.5">
+                            <h3 class="text-lg font-bold text-white group-hover:text-[#ff2a85] transition-colors">
+                                Simulasi Topologi Jaringan Enterprise di Cisco Packet Tracer
+                            </h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Perancangan topologi multi-subnet, konfigurasi VLAN pada switch manageable, Inter-VLAN Routing, serta pengujian konektivitas dan troubleshooting paket data.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-slate-800/60 mt-2">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-900 text-[#ff7ab2] border border-slate-800">Packet Tracer</span>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-900 text-[#facc15] border border-slate-800">VLAN Trunk</span>
+                        </div>
+                        <span class="inline-flex items-center gap-1 text-xs font-mono text-[#ff2a85] group-hover:translate-x-1 transition-transform">
+                            Detail <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- Project 3: Crimping UTP/RJ45 & Fiber Optic -->
+                <article data-category="fiber" data-project-id="2" class="project-card glass-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-40 bg-gradient-to-br from-[#29120b] via-[#1c0c2e] to-[#081c30] border-b border-slate-800/80 p-5 flex items-center justify-between overflow-hidden">
+                            <div class="z-10 space-y-2">
+                                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-mono bg-[#ff6b00]/15 text-[#ff8a3d] border border-[#ff6b00]/35">
+                                    FIBER & KABEL
+                                </span>
+                                <p class="font-mono text-xs text-slate-300">UTP/RJ45 • Fiber Optic</p>
+                            </div>
+                            <svg class="w-28 h-28 text-[#ff6b00]/35 group-hover:text-[#facc15]/60 group-hover:scale-105 transition-all duration-500" viewBox="0 0 120 120" fill="none">
+                                <path d="M15 85 C 45 85, 45 35, 75 35 L 105 35" stroke="#ff6b00" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M15 95 C 50 95, 50 48, 80 48 L 105 48" stroke="#00e5ff" stroke-width="2.5" stroke-dasharray="4 4"/>
+                                <circle cx="75" cy="35" r="6" stroke="#facc15" stroke-width="2" fill="#060512"/>
+                            </svg>
+                        </div>
+
+                        <div class="p-5 space-y-2.5">
+                            <h3 class="text-lg font-bold text-white group-hover:text-[#ff6b00] transition-colors">
+                                Crimping Kabel UTP/RJ45 & Instalasi Jaringan Fiber Optic
+                            </h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Terminasi kabel UTP dengan konektor RJ45 (Straight & Crossover) teruji LAN Tester serta instalasi jalur serat optik dan pengecekan sinyal optik.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-slate-800/60 mt-2">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-900 text-[#ff8a3d] border border-slate-800">UTP/RJ45</span>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-900 text-[#00e5ff] border border-slate-800">Fiber Optic</span>
+                        </div>
+                        <span class="inline-flex items-center gap-1 text-xs font-mono text-[#ff6b00] group-hover:translate-x-1 transition-transform">
+                            Detail <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- Project 4: Arduino Lampu Lalu Lintas -->
+                <article data-category="iot" data-project-id="3" class="project-card glass-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-40 bg-gradient-to-br from-[#291f08] via-[#1c0c2e] to-[#091c2e] border-b border-slate-800/80 p-5 flex items-center justify-between overflow-hidden">
+                            <div class="z-10 space-y-2">
+                                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-mono bg-[#facc15]/15 text-[#facc15] border border-[#facc15]/35">
+                                    MIKROKONTROLER / IoT
+                                </span>
+                                <p class="font-mono text-xs text-slate-300">Arduino • C++ Embedded</p>
+                            </div>
+                            <svg class="w-28 h-28 text-[#facc15]/35 group-hover:text-[#ff6b00]/60 group-hover:scale-105 transition-all duration-500" viewBox="0 0 120 120" fill="none">
+                                <rect x="44" y="16" width="32" height="88" rx="8" stroke="#facc15" stroke-width="2"/>
+                                <circle cx="60" cy="36" r="8" stroke="#ff2a85" stroke-width="2"/>
+                                <circle cx="60" cy="60" r="8" stroke="#facc15" stroke-width="2"/>
+                                <circle cx="60" cy="84" r="8" stroke="#00e5ff" stroke-width="2"/>
+                            </svg>
+                        </div>
+
+                        <div class="p-5 space-y-2.5">
+                            <h3 class="text-lg font-bold text-white group-hover:text-[#facc15] transition-colors">
+                                Sistem Lampu Lalu Lintas Otomatis Berbasis Arduino
+                            </h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Perancangan rangkaian mikrokontroler Arduino untuk simulasi persimpangan lampu lalu lintas (Merah, Kuning, Hijau) dengan pengaturan timer presisi.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-slate-800/60 mt-2">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-900 text-[#facc15] border border-slate-800">Arduino Uno</span>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-900 text-[#ff8a3d] border border-slate-800">Arduino IDE</span>
+                        </div>
+                        <span class="inline-flex items-center gap-1 text-xs font-mono text-[#facc15] group-hover:translate-x-1 transition-transform">
+                            Detail <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- Project 5: Arduino LED via Bluetooth HC-05 -->
+                <article data-category="iot" data-project-id="4" class="project-card glass-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-40 bg-gradient-to-br from-[#091c33] via-[#240b29] to-[#29140b] border-b border-slate-800/80 p-5 flex items-center justify-between overflow-hidden">
+                            <div class="z-10 space-y-2">
+                                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-mono bg-[#00e5ff]/15 text-[#00e5ff] border border-[#00e5ff]/35">
+                                    MIKROKONTROLER / IoT
+                                </span>
+                                <p class="font-mono text-xs text-slate-300">Arduino • Bluetooth HC-05</p>
+                            </div>
+                            <svg class="w-28 h-28 text-[#00e5ff]/35 group-hover:text-[#ff2a85]/60 group-hover:scale-105 transition-all duration-500" viewBox="0 0 120 120" fill="none">
+                                <path d="M56 22L78 44L56 64L78 84L56 104V22Z" stroke="#00e5ff" stroke-width="2.5" stroke-linejoin="round"/>
+                                <path d="M40 44L78 84M40 84L78 44" stroke="#ff2a85" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <div class="p-5 space-y-2.5">
+                            <h3 class="text-lg font-bold text-white group-hover:text-[#00e5ff] transition-colors">
+                                Kontrol LED Nirkabel via Modul Bluetooth HC-05 & Arduino
+                            </h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Sistem kendali lampu LED jarak jauh menggunakan komunikasi serial UART antara smartphone Android dan Arduino melalui modul Bluetooth HC-05.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-slate-800/60 mt-2">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-900 text-[#00e5ff] border border-slate-800">HC-05</span>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-900 text-[#facc15] border border-slate-800">Serial UART</span>
+                        </div>
+                        <span class="inline-flex items-center gap-1 text-xs font-mono text-[#00e5ff] group-hover:translate-x-1 transition-transform">
+                            Detail <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 6. SERTIFIKASI RESMI -->
+        <section id="sertifikasi" class="slide-section py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-800/60">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                <div class="space-y-3">
+                    <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#00e5ff]">
+                        <span class="w-8 h-[2px] bg-gradient-to-r from-[#00e5ff] via-[#ff2a85] to-[#facc15]"></span>
+                        <span>04 // Kredensial & Pelatihan</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white">
+                        Sertifikasi <span class="cyber-gradient-text">Kompetensi Resmi</span>
+                    </h2>
+                </div>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900/90 border border-[#ff2a85]/35 text-xs font-mono text-[#facc15]">
+                    <i data-lucide="award" class="w-4 h-4 text-[#00e5ff]"></i>
+                    <span>4 Sertifikasi Terverifikasi (2025 – 2026)</span>
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Cert 1 -->
+                <div class="glass-card p-6 rounded-2xl flex items-start gap-4 border-l-4 border-l-[#00e5ff]">
+                    <div class="w-12 h-12 rounded-xl bg-[#00e5ff]/15 border border-[#00e5ff]/35 flex items-center justify-center text-[#00e5ff] shrink-0">
+                        <i data-lucide="brain-circuit" class="w-6 h-6"></i>
+                    </div>
+                    <div class="space-y-1.5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-[#00e5ff]/15 text-[#00e5ff] border border-[#00e5ff]/30">
+                            15 November 2025
+                        </span>
+                        <h3 class="text-lg font-bold text-white">Pelatihan Koding dan Kecerdasan Artificial (KKA)</h3>
+                        <p class="text-xs sm:text-sm text-slate-400">
+                            Penguasaan dasar logika pemrograman, algoritma komputasi, dan penerapan kecerdasan buatan (Artificial Intelligence).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Cert 2 -->
+                <div class="glass-card p-6 rounded-2xl flex items-start gap-4 border-l-4 border-l-[#ff2a85]">
+                    <div class="w-12 h-12 rounded-xl bg-[#ff2a85]/15 border border-[#ff2a85]/35 flex items-center justify-center text-[#ff2a85] shrink-0">
+                        <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                    </div>
+                    <div class="space-y-1.5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-[#ff2a85]/15 text-[#ff7ab2] border border-[#ff2a85]/30">
+                            24 Agustus 2026
+                        </span>
+                        <h3 class="text-lg font-bold text-white">Cyber Security Dasar — ID-Networkers</h3>
+                        <p class="text-xs sm:text-sm text-slate-400">
+                            Fundamental keamanan jaringan, mitigasi ancaman siber dasar, dan perlindungan infrastruktur sistem komputer.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Cert 3 -->
+                <div class="glass-card p-6 rounded-2xl flex items-start gap-4 border-l-4 border-l-[#facc15]">
+                    <div class="w-12 h-12 rounded-xl bg-[#facc15]/15 border border-[#facc15]/35 flex items-center justify-center text-[#facc15] shrink-0">
+                        <i data-lucide="landmark" class="w-6 h-6"></i>
+                    </div>
+                    <div class="space-y-1.5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-[#facc15]/15 text-[#facc15] border border-[#facc15]/30">
+                            29 Agustus 2026
+                        </span>
+                        <h3 class="text-lg font-bold text-white">Pelatihan Murid Nasional Keuangan</h3>
+                        <p class="text-xs sm:text-sm text-slate-400">
+                            Literasi manajemen keuangan, perencanaan anggaran, dan pengelolaan finansial tingkat pelajar nasional.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Cert 4 -->
+                <div class="glass-card p-6 rounded-2xl flex items-start gap-4 border-l-4 border-l-[#ff6b00]">
+                    <div class="w-12 h-12 rounded-xl bg-[#ff6b00]/15 border border-[#ff6b00]/35 flex items-center justify-center text-[#ff6b00] shrink-0">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <div class="space-y-1.5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-[#ff6b00]/15 text-[#ff8a3d] border border-[#ff6b00]/30">
+                            01 November 2026
+                        </span>
+                        <h3 class="text-lg font-bold text-white">Gemini Certified Student</h3>
+                        <p class="text-xs sm:text-sm text-slate-400">
+                            Sertifikasi pemanfaatan produktif dan etis teknologi AI generatif Google Gemini untuk pembelajaran dan pengembangan teknis.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. RIWAYAT PENDIDIKAN -->
+        <section id="pendidikan" class="slide-section py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-800/60">
+            <div class="max-w-3xl space-y-3 mb-12">
+                <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#ff2a85]">
+                    <span class="w-8 h-[2px] bg-gradient-to-r from-[#ff2a85] via-[#facc15] to-[#00e5ff]"></span>
+                    <span>05 // Jejak Akademik</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white">
+                    Riwayat <span class="cyber-gradient-text">Pendidikan</span>
+                </h2>
+            </div>
+
+            <div class="relative border-l-2 border-[#ff2a85]/40 ml-3 sm:ml-6 pl-6 sm:pl-10 space-y-8">
+                <!-- Timeline 1: SMK Plus Pelita Nusantara -->
+                <div class="relative">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-[#00e5ff] ring-4 ring-[#060512] shadow-[0_0_15px_#00e5ff]"></span>
+                    <div class="glass-card p-6 sm:p-7 rounded-2xl space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="px-3 py-1 rounded-full text-xs font-mono bg-[#00e5ff]/15 text-[#00e5ff] border border-[#00e5ff]/35">
+                                    2025 – 2028
+                                </span>
+                                <h3 class="text-xl sm:text-2xl font-bold text-white mt-2.5">
+                                    SMK Plus Pelita Nusantara
+                                </h3>
+                                <p class="text-[#ff7ab2] font-medium text-sm sm:text-base">
+                                    Jurusan Teknik Komputer dan Jaringan (TKJ) — Kelas 11
+                                </p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-mono text-[#facc15] bg-[#facc15]/10 px-3 py-1.5 rounded-xl border border-[#facc15]/30">
+                                <span class="w-2 h-2 rounded-full bg-[#facc15] animate-pulse"></span>
+                                Sedang Menempuh
+                            </span>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Fokus pada instalasi dan konfigurasi infrastruktur jaringan (Cisco Packet Tracer, VLAN, Debian DHCP & Web Server), jaringan kabel UTP/Fiber Optic, serta pemrograman mikrokontroler Arduino.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline 2: SMP Negeri 3 Citeureup -->
+                <div class="relative">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-[#ff2a85] ring-4 ring-[#060512] shadow-[0_0_15px_#ff2a85]"></span>
+                    <div class="glass-card p-6 rounded-2xl flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-[#ff2a85]/15 text-[#ff7ab2] border border-[#ff2a85]/35">
+                                2022 – 2025
+                            </span>
+                            <h3 class="text-lg sm:text-xl font-bold text-white mt-2">
+                                SMP Negeri 3 Citeureup
+                            </h3>
+                            <p class="text-slate-400 text-xs sm:text-sm mt-0.5">Sekolah Menengah Pertama • Citeureup, Kab. Bogor</p>
+                        </div>
+                        <span class="text-xs font-mono text-slate-300 bg-slate-900/90 px-3 py-1.5 rounded-xl border border-slate-800">
+                            Lulus
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Timeline 3: SD Negeri 1 Citeureup -->
+                <div class="relative">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-[#ff6b00] ring-4 ring-[#060512] shadow-[0_0_15px_#ff6b00]"></span>
+                    <div class="glass-card p-6 rounded-2xl flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-[#ff6b00]/15 text-[#ff8a3d] border border-[#ff6b00]/35">
+                                2016 – 2022
+                            </span>
+                            <h3 class="text-lg sm:text-xl font-bold text-white mt-2">
+                                SD Negeri 1 Citeureup
+                            </h3>
+                            <p class="text-slate-400 text-xs sm:text-sm mt-0.5">Sekolah Dasar • Citeureup, Kab. Bogor</p>
+                        </div>
+                        <span class="text-xs font-mono text-slate-300 bg-slate-900/90 px-3 py-1.5 rounded-xl border border-slate-800">
+                            Lulus
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. KONTAK & FOOTER -->
+        <section id="kontak" class="slide-section py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-800/60">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Contact Info & Copyable Links -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="space-y-3">
+                        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#00e5ff]">
+                            <span class="w-8 h-[2px] bg-gradient-to-r from-[#00e5ff] via-[#ff2a85] to-[#ff6b00]"></span>
+                            <span>06 // Kontak & Lokasi</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white">
+                            Hubungi <span class="cyber-gradient-text">Rhafa Rayhan Al-Daffa</span>
+                        </h2>
+                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                            Terbuka untuk kesempatan Praktik Kerja Lapangan (PKL), proyek jaringan komputer, maupun kolaborasi mikrokontroler Arduino.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <!-- Phone / WhatsApp Copy Card -->
+                        <div class="glass-card p-4 rounded-2xl flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="p-2.5 rounded-xl bg-[#facc15]/15 text-[#facc15] border border-[#facc15]/35 shrink-0">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-xs font-mono text-slate-400">Telepon / WhatsApp</p>
+                                    <p class="text-sm font-medium text-white truncate">0858-8007-0370</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="copyToClipboard('0858-8007-0370', 'Nomor Telepon / WA')" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-[#facc15]/20 border border-slate-700 hover:border-[#facc15]/50 text-xs font-mono text-[#facc15] transition shrink-0 flex items-center gap-1.5">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Salin</span>
+                            </button>
+                        </div>
+
+                        <!-- Email Copy Card -->
+                        <div class="glass-card p-4 rounded-2xl flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="p-2.5 rounded-xl bg-[#00e5ff]/15 text-[#00e5ff] border border-[#00e5ff]/35 shrink-0">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-xs font-mono text-slate-400">Email Resmi</p>
+                                    <p class="text-sm font-medium text-white truncate">rhafaaldafa@gmail.com</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="copyToClipboard('rhafaaldafa@gmail.com', 'Alamat Email')" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-[#00e5ff]/20 border border-slate-700 hover:border-[#00e5ff]/50 text-xs font-mono text-[#00e5ff] transition shrink-0 flex items-center gap-1.5">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Salin</span>
+                            </button>
+                        </div>
+
+                        <!-- Instagram Copy Card -->
+                        <div class="glass-card p-4 rounded-2xl flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="p-2.5 rounded-xl bg-[#ff2a85]/15 text-[#ff2a85] border border-[#ff2a85]/35 shrink-0">
+                                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-xs font-mono text-slate-400">Instagram</p>
+                                    <p class="text-sm font-medium text-white truncate">@_rhfaal_</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="copyToClipboard('@_rhfaal_', 'Username Instagram')" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-[#ff2a85]/20 border border-slate-700 hover:border-[#ff2a85]/50 text-xs font-mono text-[#ff7ab2] transition shrink-0 flex items-center gap-1.5">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Salin</span>
+                            </button>
+                        </div>
+
+                        <!-- Address Card -->
+                        <div class="glass-card p-4 rounded-2xl flex items-start gap-3.5">
+                            <div class="p-2.5 rounded-xl bg-[#ff6b00]/15 text-[#ff6b00] border border-[#ff6b00]/35 shrink-0 mt-0.5">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-mono text-slate-400">Domisili</p>
+                                <p class="text-sm font-medium text-white leading-snug mt-0.5">Citeureup, Karang Asem Timur 01/05 No 38, Kab. Bogor</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Contact Form -->
+                <div class="lg:col-span-7">
+                    <div class="glass-card cyber-border-glow p-6 sm:p-8 rounded-2xl">
+                        <h3 class="text-xl font-bold text-white mb-2">Kirim Pesan Langsung</h3>
+                        <p class="text-xs font-mono text-slate-400 mb-6">Status Respon: Aktif • Biasanya membalas dalam 1x24 jam</p>
+
+                        <form id="contact-form" class="space-y-4" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="sender-name" class="block text-xs font-mono text-slate-300 mb-1.5">Nama Lengkap / Instansi *</label>
+                                    <input type="text" id="sender-name" required placeholder="Contoh: Budi Santoso (PT Net Nusantara)" class="w-full px-4 py-3 rounded-xl bg-[#070514] border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00e5ff] transition">
+                                </div>
+                                <div>
+                                    <label for="sender-email" class="block text-xs font-mono text-slate-300 mb-1.5">Alamat Email *</label>
+                                    <input type="email" id="sender-email" required placeholder="nama@perusahaan.com" class="w-full px-4 py-3 rounded-xl bg-[#070514] border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#ff2a85] transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="sender-subject" class="block text-xs font-mono text-slate-300 mb-1.5">Subjek Keperluan *</label>
+                                <select id="sender-subject" class="w-full px-4 py-3 rounded-xl bg-[#070514] border border-slate-700/80 text-sm text-white focus:outline-none focus:border-[#facc15] transition">
+                                    <option value="Penawaran Tempat PKL / Internship">Penawaran Tempat PKL / Internship</option>
+                                    <option value="Kolaborasi Proyek Jaringan / Server">Kolaborasi Proyek Jaringan / Server</option>
+                                    <option value="Diskusi Teknis TKJ">Diskusi Teknis TKJ</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="sender-message" class="block text-xs font-mono text-slate-300 mb-1.5">Pesan *</label>
+                                <textarea id="sender-message" rows="4" required placeholder="Tuliskan detail informasi, kebutuhan posisi PKL, atau pesan Anda untuk Rafa..." class="w-full px-4 py-3 rounded-xl bg-[#070514] border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#ff6b00] transition resize-none"></textarea>
+                            </div>
+
+                            <div id="form-feedback" class="hidden p-3.5 rounded-xl text-xs font-mono"></div>
+
+                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-bold text-sm text-slate-950 bg-gradient-to-r from-[#00e5ff] via-[#facc15] to-[#ff6b00] hover:brightness-110 shadow-[0_0_25px_rgba(255,107,0,0.3)] transition-all active:scale-95">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Kirim Pesan Sekarang</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 border-t border-slate-800/80 bg-[#04030d]/95 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="font-mono font-bold text-[#00e5ff]">RRA // <span class="text-[#ff2a85]">CP_TKJ</span></span>
+                <span>•</span>
+                <span>&copy; 2026 <strong class="text-slate-200">Rhafa Rayhan Al-Daffa</strong>. Hak Cipta Dilindungi.</span>
+            </div>
+            <p class="font-mono text-xs text-slate-500">
+                SMK Plus Pelita Nusantara • Citeureup, Bogor
+            </p>
+        </div>
+    </footer>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#04030c]/85 backdrop-blur-md transition-opacity duration-300">
+        <div id="project-modal-card" class="glass-card cyber-border-glow w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl transform transition-all duration-300 max-h-[90vh] flex flex-col">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-[#09071a] border-b border-slate-800 flex items-center justify-between">
+                <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-mono bg-[#00e5ff]/15 text-[#00e5ff] border border-[#00e5ff]/35">
+                    KATEGORI
+                </span>
+                <button id="close-modal-btn" type="button" aria-label="Tutup Modal" class="p-2 rounded-xl bg-slate-900 hover:bg-[#ff2a85]/20 text-slate-400 hover:text-[#ff2a85] border border-slate-800 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6 sm:p-7 overflow-y-auto space-y-6">
+                <div>
+                    <h3 id="modal-title" class="text-2xl font-bold text-white leading-snug">Judul Proyek</h3>
+                    <p id="modal-summary" class="text-slate-300 text-sm sm:text-base mt-2.5 leading-relaxed">Deskripsi detail proyek.</p>
+                </div>
+
+                <!-- Technical Details -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-[#00e5ff] flex items-center gap-2">
+                        <i data-lucide="layers" class="w-4 h-4"></i>
+                        <span>Implementasi & Langkah Teknis</span>
+                    </h4>
+                    <ul id="modal-steps" class="space-y-2 text-sm text-slate-300 bg-slate-900/70 p-4 rounded-xl border border-slate-800">
+                    </ul>
+                </div>
+
+                <!-- Tools & Results Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-900/70 border border-[#ff2a85]/30 space-y-2">
+                        <h4 class="text-xs font-mono uppercase tracking-wider text-[#ff2a85] flex items-center gap-1.5">
+                            <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
+                            <span>Perangkat & Tools</span>
+                        </h4>
+                        <div id="modal-tools" class="flex flex-wrap gap-1.5 pt-1"></div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900/70 border border-[#facc15]/30 space-y-2">
+                        <h4 class="text-xs font-mono uppercase tracking-wider text-[#facc15] flex items-center gap-1.5">
+                            <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+                            <span>Hasil & Capaian Lab</span>
+                        </h4>
+                        <p id="modal-result" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 bg-[#09071a] border-t border-slate-800 flex justify-end">
+                <button id="modal-done-btn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-slate-950 bg-gradient-to-r from-[#00e5ff] via-[#facc15] to-[#ff6b00] hover:brightness-110 transition">
+                    Tutup Detail
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        try {
+            // Initialize Lucide Icons
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+
+            // Smooth Slide Reveal & Progress Indicator on Scroll / Slide Navigation
+            const slideSections = document.querySelectorAll('.slide-section');
+            const scrollSlideBar = document.getElementById('scroll-slide-bar');
+
+            if ('IntersectionObserver' in window) {
+                const slideObserver = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                        }
+                    });
+                }, {
+                    threshold: 0.12,
+                    rootMargin: '0px 0px -40px 0px'
+                });
+
+                slideSections.forEach((sec) => slideObserver.observe(sec));
+            } else {
+                slideSections.forEach((sec) => sec.classList.add('is-visible'));
+            }
+
+            function updateSlideProgress() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+                if (scrollSlideBar) {
+                    scrollSlideBar.style.width = `${progress}%`;
+                }
+            }
+
+            window.addEventListener('scroll', updateSlideProgress, { passive: true });
+            updateSlideProgress();
+
+            // Smooth Slide Jump when clicking navigation links
+            document.querySelectorAll('.nav-slide-link').forEach((link) => {
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href');
+                    if (!href || !href.startsWith('#')) return;
+                    const targetEl = document.querySelector(href);
+                    if (!targetEl) return;
+
+                    e.preventDefault();
+                    targetEl.classList.remove('is-visible');
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                    setTimeout(() => {
+                        targetEl.classList.add('is-visible');
+                    }, 90);
+                });
+            });
+
+            // Mobile Menu Toggle & Optional Local Avatar Preview
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                document.querySelectorAll('.mobile-nav-link').forEach((item) => {
+                    item.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            const avatarUploadInput = document.getElementById('avatar-upload-input');
+            const uploadedAvatarImg = document.getElementById('uploaded-avatar-img');
+            const defaultAvatar = document.getElementById('default-avatar');
+
+            if (avatarUploadInput && uploadedAvatarImg) {
+                avatarUploadInput.addEventListener('change', (event) => {
+                    const file = event.target.files && event.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        if (e.target && typeof e.target.result === 'string') {
+                            uploadedAvatarImg.src = e.target.result;
+                            uploadedAvatarImg.classList.remove('hidden');
+                            if (defaultAvatar) {
+                                defaultAvatar.classList.add('hidden');
+                            }
+                            showToast('Pas foto berhasil dipasang!');
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            // Interactive Terminal Logic
+            const terminalOutput = document.getElementById('terminal-output');
+            const terminalForm = document.getElementById('terminal-form');
+            const terminalInput = document.getElementById('terminal-input');
+            const clearTerminalBtn = document.getElementById('clear-terminal-btn');
+            const termCmdBtns = document.querySelectorAll('.term-cmd-btn');
+
+            const terminalResponses = {
+                whoami: 'Rhafa Rayhan Al-Daffa (Rafa) — Kelas 11 TKJ @ SMK Plus Pelita Nusantara, Bogor, 20-04-2010.',
+                skills: '[NET] Cisco Packet Tracer, VLAN, DHCP & Web Server Debian<br>[PHY] Crimping UTP/RJ45 & Fiber Optic<br>[IOT] Arduino (Lampu Lalu Lintas & LED Bluetooth HC-05)',
+                certs: '1. KKA (15 Nov 2025)<br>2. Cyber Security Dasar ID-Networkers (24 Agu 2026)<br>3. Pelatihan Murid Nasional Keuangan (29 Agu 2026)<br>4. Gemini Certified Student (01 Nov 2026)',
+                edu: '2025-2028: SMK Plus Pelita Nusantara (TKJ)<br>2022-2025: SMP Negeri 3 Citeureup<br>2016-2022: SD Negeri 1 Citeureup',
+                projects: '5 Proyek Aktif: Debian VLAN/DHCP/Web Server, Cisco Packet Tracer, Crimping UTP & Fiber Optic, Arduino Traffic Light, Arduino LED HC-05.',
+                contact: 'Telp/WA: 0858-8007-0370 | Email: rhafaaldafa@gmail.com | IG: @_rhfaal_',
+                help: 'Perintah tersedia: whoami, skills, certs, edu, projects, contact, clear'
+            };
+
+            function runTerminalCommand(rawCmd) {
+                if (!terminalOutput) return;
+                const cmd = (rawCmd || '').trim().toLowerCase();
+                if (!cmd) return;
+
+                if (cmd === 'clear') {
+                    terminalOutput.innerHTML = '';
+                    return;
+                }
+
+                const reply = terminalResponses[cmd] || `Perintah '<span class="text-[#ff2a85]">${escapeHtml(cmd)}</span>' tidak dikenali. Ketik <span class="text-[#facc15]">help</span>.`;
+                const entry = document.createElement('div');
+                entry.innerHTML = `
+                    <p class="text-[#00e5ff]">rafa@cp-pelita:~$ <span class="text-[#facc15]">${escapeHtml(cmd)}</span></p>
+                    <p class="text-slate-300 mt-1">${reply}</p>
+                `;
+                terminalOutput.appendChild(entry);
+                terminalOutput.scrollTop = terminalOutput.scrollHeight;
+            }
+
+            if (clearTerminalBtn && terminalOutput) {
+                clearTerminalBtn.addEventListener('click', () => {
+                    terminalOutput.innerHTML = '';
+                });
+            }
+
+            if (terminalForm && terminalInput) {
+                terminalForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    runTerminalCommand(terminalInput.value);
+                    terminalInput.value = '';
+                });
+            }
+
+            termCmdBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const cmd = btn.getAttribute('data-cmd');
+                    runTerminalCommand(cmd);
+                });
+            });
+
+            // Project Filter Logic
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-gradient-to-r', 'from-[#00e5ff]', 'via-[#ff2a85]', 'to-[#ff6b00]', 'text-white', 'font-bold', 'shadow-[0_0_18px_rgba(255,42,133,0.35)]');
+                        b.classList.add('bg-slate-900/90', 'text-slate-300', 'font-medium', 'border', 'border-slate-700/80');
+                    });
+                    btn.classList.add('active', 'bg-gradient-to-r', 'from-[#00e5ff]', 'via-[#ff2a85]', 'to-[#ff6b00]', 'text-white', 'font-bold', 'shadow-[0_0_18px_rgba(255,42,133,0.35)]');
+                    btn.classList.remove('bg-slate-900/90', 'text-slate-300', 'font-medium', 'border', 'border-slate-700/80');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    projectCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (filterValue === 'all' || category === filterValue) {
+                            card.classList.remove('hidden');
+                            card.classList.add('flex');
+                        } else {
+                            card.classList.add('hidden');
+                            card.classList.remove('flex');
+                        }
+                    });
+                });
+            });
+
+            // Project Detail Modal Data & Handlers
+            const projectsData = [
+                {
+                    category: 'NETWORKING & SERVER // LINUX DEBIAN',
+                    title: 'Konfigurasi VLAN, DHCP Server & Web Server pada Debian',
+                    summary: 'Membangun layanan server jaringan terpadu berbasis sistem operasi Linux Debian untuk segmentasi jaringan VLAN, alokasi alamat IP otomatis, serta layanan web lokal.',
+                    steps: [
+                        'Instalasi sistem operasi Linux Debian Server dan pengaturan interface jaringan static.',
+                        'Konfigurasi segmentasi Virtual LAN (VLAN) untuk memisahkan lalu lintas antar segmen klien.',
+                        'Instalasi dan konfigurasi ISC-DHCP-Server guna mendistribusikan IP Address, Gateway, dan DNS secara otomatis.',
+                        'Instalasi serta konfigurasi Web Server (Apache/Nginx) untuk menyajikan halaman web lokal yang dapat diakses klien.'
+                    ],
+                    tools: ['Linux Debian Server', 'VLAN (802.1Q)', 'ISC-DHCP-Server', 'Web Server (Apache/Nginx)', 'VirtualBox'],
+                    result: 'Klien di tiap segmen VLAN memperoleh IP Address otomatis dari DHCP Server dan berhasil mengakses halaman Web Server Debian tanpa kendala.'
+                },
+                {
+                    category: 'NETWORKING & SERVER // CISCO SIMULATION',
+                    title: 'Simulasi Topologi Jaringan Enterprise di Cisco Packet Tracer',
+                    summary: 'Merancang dan mensimulasikan arsitektur jaringan skala menengah menggunakan Cisco Packet Tracer lengkap dengan konfigurasi switching, VLAN, dan troubleshooting konektivitas.',
+                    steps: [
+                        'Perancangan skema IP Addressing dan pembagian subnet untuk beberapa ruang kerja/departemen.',
+                        'Pembuatan VLAN pada Cisco Catalyst Switch serta konfigurasi port Access dan Trunk.',
+                        'Konfigurasi Inter-VLAN Routing pada perangkat Router agar antar-VLAN dapat saling berkomunikasi.',
+                        'Pengujian alur paket data menggunakan mode Simulation (PDU) dan perintah ping/tracert.'
+                    ],
+                    tools: ['Cisco Packet Tracer', 'Cisco Router & Switch', 'VLAN & Trunking', 'IPv4 Subnetting'],
+                    result: 'Seluruh host antar-VLAN terhubung sesuai kebijakan routing dengan tingkat keberhasilan pengiriman paket 100%.'
+                },
+                {
+                    category: 'FIBER & KABEL // INFRASTRUKTUR FISIK',
+                    title: 'Crimping Kabel UTP/RJ45 & Instalasi Jaringan Fiber Optic',
+                    summary: 'Praktikum pembangunan media transmisi fisik jaringan menggunakan kabel tembaga UTP (RJ45) dan serat optik (Fiber Optic) sesuai standar instalasi.',
+                    steps: [
+                        'Pengupasan jaket kabel UTP, penyusunan urutan warna standar T568B/T568A, dan crimping konektor RJ45.',
+                        'Pengujian kontinuitas seluruh 8 pin kabel UTP menggunakan LAN Cable Tester.',
+                        'Penanganan dan instalasi jalur kabel Fiber Optic serta terminasi/penyambungan sesuai prosedur K3.',
+                        'Troubleshooting gangguan fisik jaringan seperti kabel putus atau konektor longgar.'
+                    ],
+                    tools: ['Kabel UTP & RJ45', 'Tang Crimping', 'LAN Cable Tester', 'Perangkat Fiber Optic'],
+                    result: 'Kabel UTP terhubung sempurna di seluruh pin (1–8) dan jalur transmisi Fiber Optic beroperasi stabil.'
+                },
+                {
+                    category: 'MIKROKONTROLER / IoT // ARDUINO',
+                    title: 'Sistem Lampu Lalu Lintas Otomatis Berbasis Arduino',
+                    summary: 'Implementasi pemrograman mikrokontroler Arduino untuk mengendalikan urutan nyala lampu lalu lintas (Merah, Kuning, Hijau) secara otomatis dan presisi.',
+                    steps: [
+                        'Perakitan rangkaian LED Merah, Kuning, dan Hijau beserta resistor pembatas arus pada breadboard.',
+                        'Menghubungkan pin digital output Arduino Uno ke masing-masing jalur LED.',
+                        'Penulisan kode program C/C++ pada Arduino IDE untuk mengatur siklus waktu (delay) transisi lampu.',
+                        'Pengujian kestabilan siklus lampu merah, kuning, dan hijau secara berulang.'
+                    ],
+                    tools: ['Board Arduino', 'LED Merah/Kuning/Hijau', 'Resistor & Breadboard', 'Kabel Jumper', 'Arduino IDE'],
+                    result: 'Sistem lampu lalu lintas berjalan otomatis sesuai logika waktu yang diprogramkan tanpa error.'
+                },
+                {
+                    category: 'MIKROKONTROLER / IoT // BLUETOOTH HC-05',
+                    title: 'Kontrol LED Nirkabel via Modul Bluetooth HC-05 & Arduino',
+                    summary: 'Membangun sistem kendali perangkat elektronik berbasis komunikasi nirkabel Bluetooth antara smartphone dan mikrokontroler Arduino.',
+                    steps: [
+                        'Menghubungkan modul Bluetooth HC-05 ke pin komunikasi serial (RX/TX) pada board Arduino.',
+                        'Merangkai output LED yang dikendalikan oleh sinyal logika pin digital Arduino.',
+                        'Pemrograman pembacaan data karakter serial pada Arduino IDE untuk perintah ON/OFF.',
+                        'Pairing Bluetooth smartphone ke modul HC-05 dan pengujian kendali LED secara real-time.'
+                    ],
+                    tools: ['Board Arduino', 'Modul Bluetooth HC-05', 'LED & Resistor', 'Smartphone Bluetooth Controller', 'Arduino IDE'],
+                    result: 'Perintah dari smartphone diterima secara nirkabel oleh modul HC-05 dan langsung mengontrol status nyala/mati LED.'
+                }
+            ];
+
+            const projectModal = document.getElementById('project-modal');
+            const projectModalCard = document.getElementById('project-modal-card');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const modalDoneBtn = document.getElementById('modal-done-btn');
+
+            function openProjectModal(index) {
+                const data = projectsData[index];
+                if (!data || !projectModal) return;
+
+                document.getElementById('modal-category').textContent = data.category;
+                document.getElementById('modal-title').textContent = data.title;
+                document.getElementById('modal-summary').textContent = data.summary;
+                document.getElementById('modal-result').textContent = data.result;
+
+                const stepsList = document.getElementById('modal-steps');
+                stepsList.innerHTML = data.steps.map((step, idx) => `
+                    <li class="flex items-start gap-2.5">
+                        <span class="font-mono text-xs text-[#00e5ff] font-bold mt-0.5">0${idx + 1}.</span>
+                        <span>${step}</span>
+                    </li>
+                `).join('');
+
+                const toolsContainer = document.getElementById('modal-tools');
+                toolsContainer.innerHTML = data.tools.map(tool => `
+                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-[#ff2a85]/15 text-[#facc15] border border-[#ff2a85]/35">${tool}</span>
+                `).join('');
+
+                projectModal.classList.remove('hidden');
+                projectModal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+
+                if (projectModalCard) {
+                    projectModalCard.classList.remove('animate-modal-enter');
+                    void projectModalCard.offsetWidth;
+                    projectModalCard.classList.add('animate-modal-enter');
+                }
+            }
+
+            function closeProjectModal() {
+                if (!projectModal) return;
+                if (projectModalCard) {
+                    projectModalCard.style.opacity = '0';
+                    projectModalCard.style.transform = 'translateY(14px) scale(0.96)';
+                }
+                setTimeout(() => {
+                    projectModal.classList.add('hidden');
+                    projectModal.classList.remove('flex');
+                    if (projectModalCard) {
+                        projectModalCard.style.opacity = '';
+                        projectModalCard.style.transform = '';
+                    }
+                    document.body.style.overflow = '';
+                }, 220);
+            }
+
+            projectCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const idx = parseInt(card.getAttribute('data-project-id'), 10);
+                    openProjectModal(idx);
+                });
+            });
+
+            if (closeModalBtn) closeModalBtn.addEventListener('click', closeProjectModal);
+            if (modalDoneBtn) modalDoneBtn.addEventListener('click', closeProjectModal);
+            if (projectModal) {
+                projectModal.addEventListener('click', (e) => {
+                    if (e.target === projectModal) closeProjectModal();
+                });
+            }
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && projectModal && !projectModal.classList.contains('hidden')) {
+                    closeProjectModal();
+                }
+            });
+
+            // Clipboard Copy Helper
+            window.copyToClipboard = function(text, label) {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(`${label} berhasil disalin ke clipboard!`);
+                } catch (err) {
+                    showToast(`Gagal menyalin ${label}.`, true);
+                }
+                document.body.removeChild(tempInput);
+            };
+
+            // Toast Notification Helper
+            function showToast(message, isError = false) {
+                const container = document.getElementById('toast-container');
+                if (!container) return;
+                const toast = document.createElement('div');
+                toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl text-xs sm:text-sm font-mono shadow-xl border backdrop-blur-xl transition-all duration-300 ${
+                    isError
+                    ? 'bg-rose-950/90 border-[#ff2a85]/60 text-rose-200'
+                    : 'bg-[#09071a]/95 border-[#00e5ff]/55 text-[#facc15] shadow-[0_0_20px_rgba(0,229,255,0.2)]'
+                }`;
+                toast.innerHTML = `
+                    <span class="w-2 h-2 rounded-full ${isError ? 'bg-[#ff2a85]' : 'bg-[#00e5ff]'}"></span>
+                    <span>${message}</span>
+                `;
+                container.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateY(10px)';
+                    setTimeout(() => toast.remove(), 300);
+                }, 3200);
+            }
+
+            // Interactive Contact Form Validation & Simulation
+            const contactForm = document.getElementById('contact-form');
+            const formFeedback = document.getElementById('form-feedback');
+
+            if (contactForm && formFeedback) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('sender-name').value.trim();
+                    const email = document.getElementById('sender-email').value.trim();
+                    const subject = document.getElementById('sender-subject').value;
+                    const message = document.getElementById('sender-message').value.trim();
+
+                    if (!name || !email || !message) {
+                        formFeedback.className = 'p-3.5 rounded-xl text-xs font-mono bg-[#ff2a85]/15 border border-[#ff2a85]/50 text-[#ff7ab2] block';
+                        formFeedback.textContent = '[ERROR] Mohon lengkapi seluruh kolom yang wajib diisi (*).';
+                        return;
+                    }
+
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email)) {
+                        formFeedback.className = 'p-3.5 rounded-xl text-xs font-mono bg-[#ff2a85]/15 border border-[#ff2a85]/50 text-[#ff7ab2] block';
+                        formFeedback.textContent = '[ERROR] Format alamat email tidak valid.';
+                        return;
+                    }
+
+                    formFeedback.className = 'p-3.5 rounded-xl text-xs font-mono bg-[#00e5ff]/15 border border-[#00e5ff]/50 text-[#facc15] block';
+                    formFeedback.innerHTML = `[200 OK] Terima kasih, <strong>${escapeHtml(name)}</strong>! Pesan mengenai "<em>${escapeHtml(subject)}</em>" telah terkirim ke sistem portofolio Rhafa Rayhan Al-Daffa.`;
+                    showToast('Pesan berhasil dikirim ke Rafa!');
+                    contactForm.reset();
+                });
+            }
+
+            // Utility: Escape HTML to prevent XSS in dynamic outputs
+            function escapeHtml(str) {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+        } catch (err) {
+            console.error('Portfolio script error:', err);
+        }
+    </script>
+</body>
+</html>
