@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhaf.net | Portofolio Rhafa Rayhan Al-Daffa - TKJ SMK Plus Pelita Nusantara</title>
+    <!-- Google Fonts: Playfair Display (Serif Kafe) & Plus Jakarta Sans (Modern Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        espresso: '#2C1E16',
+                        roast: '#4A3222',
+                        caramel: '#C69C6D',
+                        latte: '#E6D5C3',
+                        oatmilk: '#F5EFE6',
+                        cream: '#FAF6F0',
+                        darkbg: '#1A120D',
+                        darkcard: '#241913',
+                    },
+                    boxShadow: {
+                        'coffee': '0 10px 30px -10px rgba(44, 30, 22, 0.12)',
+                        'coffee-dark': '0 10px 30px -10px rgba(0, 0, 0, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi Scrollbar bernuansa kopi */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5EFE6;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1A120D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C69C6D;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4A3222;
+        }
+
+        /* Animasi Reveal saat Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animasi Uap Kopi Halus */
+        @keyframes steam {
+            0% { transform: translateY(0) scaleX(1); opacity: 0.7; }
+            50% { transform: translateY(-8px) scaleX(1.1); opacity: 0.3; }
+            100% { transform: translateY(-16px) scaleX(1.2); opacity: 0; }
+        }
+        .steam-line {
+            animation: steam 2.5s infinite ease-out;
+        }
+        .steam-line:nth-child(2) { animation-delay: 0.8s; }
+        .steam-line:nth-child(3) { animation-delay: 1.5s; }
+
+        /* Tekstur titik halus latar belakang */
+        .bg-dots {
+            background-image: radial-gradient(rgba(198, 156, 109, 0.25) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* ==================== LIQUID GLASS EFFECTS ==================== */
+        .liquid-nav {
+            position: relative;
+            background: rgba(250, 246, 240, 0.58);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            box-shadow:
+                0 12px 36px -8px rgba(44, 30, 22, 0.14),
+                inset 0 1px 1px rgba(255, 255, 255, 0.7),
+                inset 0 -1px 1px rgba(198, 156, 109, 0.15);
+            overflow: hidden;
+        }
+        .dark .liquid-nav {
+            background: rgba(36, 25, 19, 0.58);
+            border: 1px solid rgba(255, 235, 205, 0.18);
+            box-shadow:
+                0 16px 40px -10px rgba(0, 0, 0, 0.55),
+                inset 0 1px 1px rgba(255, 235, 205, 0.25),
+                inset 0 -1px 1px rgba(198, 156, 109, 0.1);
+        }
+
+        /* Kilauan cahaya specular mengikuti kursor */
+        .liquid-nav::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(
+                220px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(255, 255, 255, 0.42),
+                transparent 65%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        .dark .liquid-nav::before {
+            background: radial-gradient(
+                220px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(230, 213, 195, 0.18),
+                transparent 65%
+            );
+        }
+        .liquid-nav:hover::before {
+            opacity: 1;
+        }
+
+        /* Sliding Liquid Pill Indicator */
+        .nav-pill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(230, 213, 195, 0.55));
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow:
+                0 4px 14px rgba(44, 30, 22, 0.12),
+                inset 0 1px 2px rgba(255, 255, 255, 0.9);
+            transition:
+                transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+                width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+                opacity 0.25s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .dark .nav-pill {
+            background: linear-gradient(135deg, rgba(198, 156, 109, 0.35), rgba(74, 50, 34, 0.48));
+            border: 1px solid rgba(255, 235, 205, 0.28);
+            box-shadow:
+                0 4px 16px rgba(0, 0, 0, 0.35),
+                inset 0 1px 1px rgba(255, 235, 205, 0.35);
+        }
+
+        /* Dropdown Mobile & Tombol Liquid Glass */
+        .liquid-glass {
+            background: rgba(250, 246, 240, 0.55);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            box-shadow:
+                0 10px 30px -8px rgba(44, 30, 22, 0.12),
+                inset 0 1px 1px rgba(255, 255, 255, 0.65);
+        }
+        .dark .liquid-glass {
+            background: rgba(36, 25, 19, 0.52);
+            border: 1px solid rgba(255, 235, 205, 0.18);
+            box-shadow:
+                0 12px 32px -10px rgba(0, 0, 0, 0.5),
+                inset 0 1px 1px rgba(255, 235, 205, 0.2);
+        }
+
+        /* Kartu Menu Keahlian Liquid Glass */
+        .liquid-card {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 252, 247, 0.62), rgba(245, 239, 230, 0.36));
+            backdrop-filter: blur(22px) saturate(190%);
+            -webkit-backdrop-filter: blur(22px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow:
+                0 14px 36px -12px rgba(44, 30, 22, 0.14),
+                inset 0 1px 1px rgba(255, 255, 255, 0.8),
+                inset 0 -1px 2px rgba(198, 156, 109, 0.12);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .dark .liquid-card {
+            background: linear-gradient(135deg, rgba(58, 40, 30, 0.55), rgba(26, 18, 13, 0.42));
+            border: 1px solid rgba(255, 235, 205, 0.18);
+            box-shadow:
+                0 16px 40px -12px rgba(0, 0, 0, 0.55),
+                inset 0 1px 1px rgba(255, 235, 205, 0.22),
+                inset 0 -1px 2px rgba(0, 0, 0, 0.25);
+        }
+        .liquid-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(198, 156, 109, 0.55);
+        }
+    </style>
+</head>
+<body class="bg-oatmilk text-espresso dark:bg-darkbg dark:text-latte font-sans antialiased transition-colors duration-300 selection:bg-caramel selection:text-white">
+
+    <!-- ==================== FLOATING LIQUID GLASS NAVBAR ==================== -->
+    <header id="navbar" class="fixed top-3 sm:top-5 left-0 right-0 z-50 px-3 sm:px-6 transition-all duration-300">
+        <div id="liquidNavBar" class="liquid-nav max-w-6xl mx-auto px-4 sm:px-5 h-16 rounded-full flex items-center justify-between gap-2">
+            <!-- Logo Coffee & Tech -->
+            <a href="#beranda" class="relative z-10 flex items-center gap-2.5 group shrink-0">
+                <div class="w-9 h-9 rounded-full bg-espresso dark:bg-caramel text-cream dark:text-espresso flex items-center justify-center shadow-md group-hover:rotate-6 transition-transform">
+                    <i class="fa-solid fa-mug-hot text-base"></i>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-serif font-bold text-lg tracking-tight text-espresso dark:text-cream">Rhaf<span class="text-caramel">.net</span></span>
+                    <span class="text-[9px] font-semibold tracking-widest uppercase text-roast/70 dark:text-latte/70">RRA // TKJ XI</span>
+                </div>
+            </a>
+
+            <!-- Menu Navigasi Desktop dengan Sliding Liquid Pill -->
+            <nav id="desktopNav" class="hidden md:flex relative items-center gap-0.5 p-1 rounded-full z-10">
+                <div id="navPill" class="nav-pill opacity-0"></div>
+                <a href="#beranda" data-section="beranda" class="nav-link relative z-10 px-3.5 py-1.5 rounded-full text-sm font-medium text-espresso dark:text-cream transition-colors">Beranda</a>
+                <a href="#tentang" data-section="tentang" class="nav-link relative z-10 px-3.5 py-1.5 rounded-full text-sm font-medium text-roast dark:text-latte hover:text-espresso dark:hover:text-cream transition-colors">Tentang</a>
+                <a href="#keahlian" data-section="keahlian" class="nav-link relative z-10 px-3.5 py-1.5 rounded-full text-sm font-medium text-roast dark:text-latte hover:text-espresso dark:hover:text-cream transition-colors">Keahlian</a>
+                <a href="#proyek" data-section="proyek" class="nav-link relative z-10 px-3.5 py-1.5 rounded-full text-sm font-medium text-roast dark:text-latte hover:text-espresso dark:hover:text-cream transition-colors">Proyek</a>
+                <a href="#sertifikasi" data-section="sertifikasi" class="nav-link relative z-10 px-3.5 py-1.5 rounded-full text-sm font-medium text-roast dark:text-latte hover:text-espresso dark:hover:text-cream transition-colors">Sertifikat</a>
+                <a href="#perjalanan" data-section="perjalanan" class="nav-link relative z-10 px-3.5 py-1.5 rounded-full text-sm font-medium text-roast dark:text-latte hover:text-espresso dark:hover:text-cream transition-colors">Perjalanan</a>
+                <a href="#kontak" data-section="kontak" class="nav-link relative z-10 px-3.5 py-1.5 rounded-full text-sm font-medium text-roast dark:text-latte hover:text-espresso dark:hover:text-cream transition-colors">Kontak</a>
+            </nav>
+
+            <!-- Toggle Theme & Tombol Mobile Menu -->
+            <div class="relative z-10 flex items-center gap-2 shrink-0">
+                <!-- Toggle Latte / Espresso Mode -->
+                <button id="themeToggle" aria-label="Ganti Tema" class="liquid-glass flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold text-espresso dark:text-latte hover:border-caramel/60 transition-all">
+                    <i id="themeIcon" class="fa-solid fa-moon text-caramel"></i>
+                    <span id="themeText" class="hidden sm:inline">Espresso Mode</span>
+                </button>
+
+                <!-- Tombol Hamburger Mobile -->
+                <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden liquid-glass w-10 h-10 rounded-full flex items-center justify-center text-espresso dark:text-latte">
+                    <i id="mobileMenuIcon" class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Panel Dropdown Mobile Liquid Glass -->
+        <div id="mobileMenu" class="hidden md:hidden max-w-6xl mx-auto mt-3 liquid-glass rounded-3xl p-4 shadow-xl transition-all duration-300">
+            <nav class="flex flex-col space-y-1.5 text-sm font-medium">
+                <a href="#beranda" class="mobile-link py-2.5 px-4 rounded-2xl hover:bg-white/40 dark:hover:bg-white/10 hover:text-caramel transition-colors">Beranda</a>
+                <a href="#tentang" class="mobile-link py-2.5 px-4 rounded-2xl hover:bg-white/40 dark:hover:bg-white/10 hover:text-caramel transition-colors">Tentang Saya</a>
+                <a href="#keahlian" class="mobile-link py-2.5 px-4 rounded-2xl hover:bg-white/40 dark:hover:bg-white/10 hover:text-caramel transition-colors">Keahlian (Our Menu)</a>
+                <a href="#proyek" class="mobile-link py-2.5 px-4 rounded-2xl hover:bg-white/40 dark:hover:bg-white/10 hover:text-caramel transition-colors">Proyek (Freshly Brewed)</a>
+                <a href="#sertifikasi" class="mobile-link py-2.5 px-4 rounded-2xl hover:bg-white/40 dark:hover:bg-white/10 hover:text-caramel transition-colors">Sertifikasi Resmi</a>
+                <a href="#perjalanan" class="mobile-link py-2.5 px-4 rounded-2xl hover:bg-white/40 dark:hover:bg-white/10 hover:text-caramel transition-colors">Pendidikan &amp; Perjalanan</a>
+                <a href="#kontak" class="mobile-link py-2.5 px-4 rounded-2xl hover:bg-white/40 dark:hover:bg-white/10 hover:text-caramel transition-colors">Kontak</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="beranda" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-dots overflow-hidden">
+        <!-- Dekorasi lingkaran kopi lembut -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-caramel/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 -left-24 w-80 h-80 bg-roast/10 dark:bg-caramel/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Kolom Teks Hero -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream dark:bg-darkcard border border-caramel/40 text-xs font-semibold tracking-wide text-roast dark:text-caramel shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Sedang Aktif Belajar &amp; Eksplorasi Jaringan · Siap PKL
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-espresso dark:text-cream">
+                        Halo, Saya <br class="hidden sm:block">
+                        <span class="text-caramel italic">Rhafa Rayhan Al-Daffa</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg font-medium text-roast/90 dark:text-latte/90">
+                        Siswa Kelas 11 <span class="font-bold text-espresso dark:text-cream">Teknik Komputer &amp; Jaringan</span><br class="sm:hidden">
+                        <span class="hidden sm:inline mx-2 text-caramel">|</span>
+                        SMK Plus Pelita Nusantara
+                    </p>
+
+                    <p class="text-sm sm:text-base text-roast/80 dark:text-latte/75 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        &ldquo;Meracik jaringan komputer seakurat seduhan espresso—hangat dalam kolaborasi, presisi dalam konfigurasi, dan stabil untuk setiap koneksi.&rdquo;
+                    </p>
+
+                    <!-- Tombol CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#proyek" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-espresso dark:bg-caramel text-cream dark:text-espresso font-semibold text-sm shadow-coffee hover:bg-roast dark:hover:bg-latte transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-diagram-project"></i>
+                            Lihat Proyek
+                        </a>
+                        <a href="#kontak" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-cream dark:bg-darkcard border-2 border-espresso/20 dark:border-caramel/40 text-espresso dark:text-cream font-semibold text-sm hover:border-caramel transition-all">
+                            <i class="fa-regular fa-envelope"></i>
+                            Hubungi Saya
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Ilustrasi Kartu Profil Ala Coffee Cup Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm">
+                        <!-- Latar belakang kartu miring estetis -->
+                        <div class="absolute inset-0 bg-caramel/25 rounded-3xl rotate-3 transform transition-transform hover:rotate-6"></div>
+
+                        <!-- Kartu Profil Utama -->
+                        <div class="relative bg-cream dark:bg-darkcard rounded-3xl p-6 sm:p-8 border border-caramel/30 shadow-coffee dark:shadow-coffee-dark">
+                            <!-- Header Kartu -->
+                            <div class="flex items-center justify-between border-b border-dashed border-caramel/40 pb-4 mb-6">
+                                <span class="text-xs font-bold tracking-widest uppercase text-caramel">Barista &times; NetTech</span>
+                                <span class="text-xs font-mono text-roast/70 dark:text-latte/60">#TKJ-XI-2026</span>
+                            </div>
+
+                            <!-- Avatar / Ilustrasi SVG Kopi & Network -->
+                            <div class="flex justify-center mb-6">
+                                <div class="relative w-36 h-36 rounded-full bg-oatmilk dark:bg-darkbg border-4 border-caramel/50 flex flex-col items-center justify-center shadow-inner">
+                                    <!-- Uap kopi -->
+                                    <div class="flex gap-1.5 mb-1">
+                                        <span class="w-1 h-4 bg-caramel/60 rounded-full steam-line"></span>
+                                        <span class="w-1 h-5 bg-caramel/80 rounded-full steam-line"></span>
+                                        <span class="w-1 h-4 bg-caramel/60 rounded-full steam-line"></span>
+                                    </div>
+                                    <i class="fa-solid fa-mug-saucer text-5xl text-espresso dark:text-caramel"></i>
+                                    <!-- Badge Network Kecil -->
+                                    <div class="absolute -bottom-1 -right-1 w-11 h-11 rounded-full bg-espresso dark:bg-cream text-cream dark:text-espresso border-2 border-caramel flex items-center justify-center shadow-md">
+                                        <i class="fa-solid fa-network-wired text-sm"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Info Singkat -->
+                            <div class="text-center space-y-1.5 mb-6">
+                                <h2 class="font-serif text-2xl font-bold text-espresso dark:text-cream">Rafa</h2>
+                                <p class="text-xs font-medium text-roast/80 dark:text-latte/70">Network, Debian Server &amp; Arduino IoT</p>
+                            </div>
+
+                            <!-- Mini Stats Ala Resi Kafe -->
+                            <div class="grid grid-cols-3 gap-2 pt-4 border-t border-dashed border-caramel/40 text-center">
+                                <div>
+                                    <div class="font-serif font-bold text-lg text-espresso dark:text-caramel">5</div>
+                                    <div class="text-[10px] uppercase tracking-wider text-roast/70 dark:text-latte/60">Proyek</div>
+                                </div>
+                                <div class="border-x border-caramel/30">
+                                    <div class="font-serif font-bold text-lg text-espresso dark:text-caramel">4</div>
+                                    <div class="text-[10px] uppercase tracking-wider text-roast/70 dark:text-latte/60">Sertifikat</div>
+                                </div>
+                                <div>
+                                    <div class="font-serif font-bold text-lg text-espresso dark:text-caramel">XI TKJ</div>
+                                    <div class="text-[10px] uppercase tracking-wider text-roast/70 dark:text-latte/60">Jenjang</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TENTANG SAYA (MENU CARD STYLE) ==================== -->
+    <section id="tentang" class="py-20 bg-cream/70 dark:bg-darkcard/40 border-y border-caramel/15">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-12 space-y-2">
+                <span class="text-xs font-bold tracking-widest uppercase text-caramel">Signature Profile</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso dark:text-cream">Tentang Saya</h2>
+                <div class="w-16 h-1 bg-caramel mx-auto rounded-full mt-3"></div>
+            </div>
+
+            <!-- Layout Ala Menu Card Kedai Kopi -->
+            <div class="bg-cream dark:bg-darkcard rounded-3xl p-6 sm:p-10 lg:p-12 border-2 border-caramel/30 shadow-coffee dark:shadow-coffee-dark relative space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                    <div class="md:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 text-caramel font-serif italic text-lg">
+                            <i class="fa-solid fa-quote-left text-sm"></i>
+                            <span>Catatan dari Meja Lab TKJ</span>
+                        </div>
+                        <p class="text-sm sm:text-base leading-relaxed text-roast dark:text-latte/90">
+                            Saya adalah <strong>Rhafa Rayhan Al-Daffa</strong> (akrab disapa <strong>Rafa</strong>), siswa kelas 11 jurusan <strong>Teknik Komputer dan Jaringan (TKJ)</strong> di <strong>SMK Plus Pelita Nusantara</strong>. Saya berfokus pada konfigurasi jaringan Cisco Packet Tracer &amp; VLAN, administrasi DHCP Server &amp; Web Server Debian, terminasi UTP/RJ45 &amp; Fiber Optic, serta eksperimen mikrokontroler Arduino.
+                        </p>
+
+                        <!-- Soft Skills -->
+                        <div class="pt-2">
+                            <h3 class="font-serif font-bold text-base text-espresso dark:text-cream mb-3">Soft Skills</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-oatmilk dark:bg-darkbg border border-caramel/25">
+                                    <i class="fa-solid fa-comments text-caramel"></i>
+                                    <span class="font-medium">Komunikasi Teknis</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-oatmilk dark:bg-darkbg border border-caramel/25">
+                                    <i class="fa-solid fa-users text-caramel"></i>
+                                    <span class="font-medium">Kerja Sama Tim Lab</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-oatmilk dark:bg-darkbg border border-caramel/25">
+                                    <i class="fa-solid fa-clipboard-check text-caramel"></i>
+                                    <span class="font-medium">Disiplin &amp; Patuh SOP</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-oatmilk dark:bg-darkbg border border-caramel/25">
+                                    <i class="fa-solid fa-magnifying-glass-wrench text-caramel"></i>
+                                    <span class="font-medium">Troubleshooting</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Spesifikasi Ala Label Kemasan Kopi + Upload Pas Foto Lokal -->
+                    <div class="md:col-span-5 bg-oatmilk dark:bg-darkbg rounded-2xl p-6 border border-caramel/25 space-y-5">
+                        <!-- Pas Foto Upload Preview -->
+                        <div class="flex flex-col items-center text-center gap-2.5 pb-4 border-b border-dashed border-caramel/40">
+                            <div class="w-28 h-28 rounded-2xl bg-cream dark:bg-darkcard border-2 border-caramel/40 overflow-hidden flex items-center justify-center">
+                                <div id="avatarPlaceholder" class="flex flex-col items-center justify-center text-caramel">
+                                    <i class="fa-solid fa-user-tie text-3xl mb-1"></i>
+                                    <span class="text-[10px] font-mono">RRA // TKJ</span>
+                                </div>
+                                <img id="avatarPreview" src="" alt="Pas Foto Rhafa Rayhan Al-Daffa" class="hidden w-full h-full object-cover object-top">
+                            </div>
+                            <label for="avatarInput" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream dark:bg-darkcard border border-caramel/35 text-[11px] font-semibold text-espresso dark:text-latte hover:border-caramel transition">
+                                <i class="fa-solid fa-upload text-caramel"></i>
+                                <span>Upload Pas Foto</span>
+                            </label>
+                            <input id="avatarInput" type="file" accept="image/*" class="hidden">
+                        </div>
+
+                        <h3 class="font-serif font-bold text-lg text-espresso dark:text-cream border-b border-dashed border-caramel/40 pb-2">
+                            Profil Singkat
+                        </h3>
+                        <ul class="space-y-2.5 text-xs sm:text-sm">
+                            <li class="flex justify-between gap-4">
+                                <span class="text-roast/70 dark:text-latte/60">Nama</span>
+                                <span class="font-semibold text-espresso dark:text-cream text-right">Rhafa Rayhan Al-Daffa</span>
+                            </li>
+                            <li class="flex justify-between gap-4">
+                                <span class="text-roast/70 dark:text-latte/60">TTL</span>
+                                <span class="font-semibold text-espresso dark:text-cream text-right">Bogor, 20-04-2010</span>
+                            </li>
+                            <li class="flex justify-between gap-4">
+                                <span class="text-roast/70 dark:text-latte/60">Alamat</span>
+                                <span class="font-semibold text-espresso dark:text-cream text-right">Citeureup, Karang Asem Timur 01/05 No 38</span>
+                            </li>
+                            <li class="flex justify-between gap-4">
+                                <span class="text-roast/70 dark:text-latte/60">Jenjang</span>
+                                <span class="font-semibold text-espresso dark:text-cream text-right">Kelas 11 TKJ</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KEAHLIAN ("OUR MENU") ==================== -->
+    <section id="keahlian" class="relative py-20 overflow-hidden">
+        <!-- Ambient Coffee Orbs agar efek Liquid Glass terlihat jernih -->
+        <div class="pointer-events-none absolute -top-10 left-1/4 w-72 h-72 rounded-full bg-caramel/30 dark:bg-caramel/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute bottom-10 right-1/4 w-80 h-80 rounded-full bg-roast/20 dark:bg-roast/45 blur-3xl"></div>
+        <div class="pointer-events-none absolute top-1/2 -left-16 w-64 h-64 rounded-full bg-latte/70 dark:bg-caramel/15 blur-3xl"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-12 space-y-2">
+                <span class="text-xs font-bold tracking-widest uppercase text-caramel">Our Menu</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso dark:text-cream">Keahlian Teknis</h2>
+                <p class="text-sm text-roast/75 dark:text-latte/70 max-w-lg mx-auto">
+                    Hard skills jaringan, server Debian, media transmisi, dan mikrokontroler yang dipraktikkan di lab.
+                </p>
+            </div>
+
+            <!-- Grid Kartu Menu Keahlian (Liquid Glass) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Skill 1 -->
+                <div class="liquid-card p-6 rounded-3xl">
+                    <div class="flex items-start justify-between gap-4 mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-white/50 dark:bg-white/10 text-caramel flex items-center justify-center text-lg border border-white/40 dark:border-white/10">
+                                <i class="fa-solid fa-route"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif font-bold text-lg text-espresso dark:text-cream">Cisco Packet Tracer &amp; VLAN</h3>
+                                <p class="text-xs text-roast/70 dark:text-latte/60">Switch/Router Topology, 802.1Q, Routing</p>
+                            </div>
+                        </div>
+                        <span class="font-serif font-bold text-caramel text-sm">88%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-espresso/10 dark:bg-black/30 rounded-full overflow-hidden">
+                        <div class="skill-bar h-full bg-gradient-to-r from-roast to-caramel rounded-full transition-all duration-1000" style="width: 88%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="liquid-card p-6 rounded-3xl">
+                    <div class="flex items-start justify-between gap-4 mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-white/50 dark:bg-white/10 text-caramel flex items-center justify-center text-lg border border-white/40 dark:border-white/10">
+                                <i class="fa-brands fa-linux"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif font-bold text-lg text-espresso dark:text-cream">DHCP &amp; Web Server Debian</h3>
+                                <p class="text-xs text-roast/70 dark:text-latte/60">ISC-DHCP-Server, Apache2, VLAN Interface</p>
+                            </div>
+                        </div>
+                        <span class="font-serif font-bold text-caramel text-sm">85%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-espresso/10 dark:bg-black/30 rounded-full overflow-hidden">
+                        <div class="skill-bar h-full bg-gradient-to-r from-roast to-caramel rounded-full transition-all duration-1000" style="width: 85%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="liquid-card p-6 rounded-3xl">
+                    <div class="flex items-start justify-between gap-4 mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-white/50 dark:bg-white/10 text-caramel flex items-center justify-center text-lg border border-white/40 dark:border-white/10">
+                                <i class="fa-solid fa-ethernet"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif font-bold text-lg text-espresso dark:text-cream">Crimping UTP/RJ45 &amp; Fiber Optic</h3>
+                                <p class="text-xs text-roast/70 dark:text-latte/60">Standar T568B, LAN Tester, Jalur Optik</p>
+                            </div>
+                        </div>
+                        <span class="font-serif font-bold text-caramel text-sm">92%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-espresso/10 dark:bg-black/30 rounded-full overflow-hidden">
+                        <div class="skill-bar h-full bg-gradient-to-r from-roast to-caramel rounded-full transition-all duration-1000" style="width: 92%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 4 -->
+                <div class="liquid-card p-6 rounded-3xl">
+                    <div class="flex items-start justify-between gap-4 mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-white/50 dark:bg-white/10 text-caramel flex items-center justify-center text-lg border border-white/40 dark:border-white/10">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif font-bold text-lg text-espresso dark:text-cream">Arduino Traffic Light &amp; HC-05</h3>
+                                <p class="text-xs text-roast/70 dark:text-latte/60">Timer Persimpangan &amp; Kontrol LED Bluetooth</p>
+                            </div>
+                        </div>
+                        <span class="font-serif font-bold text-caramel text-sm">84%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-espresso/10 dark:bg-black/30 rounded-full overflow-hidden">
+                        <div class="skill-bar h-full bg-gradient-to-r from-roast to-caramel rounded-full transition-all duration-1000" style="width: 84%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 5 (Full Width) -->
+                <div class="md:col-span-2 liquid-card p-6 rounded-3xl">
+                    <div class="flex items-start justify-between gap-4 mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-white/50 dark:bg-white/10 text-caramel flex items-center justify-center text-lg border border-white/40 dark:border-white/10">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif font-bold text-lg text-espresso dark:text-cream">Perakitan &amp; Troubleshooting PC</h3>
+                                <p class="text-xs text-roast/70 dark:text-latte/60">Instalasi OS, Perawatan Hardware, Diagnostik Jaringan</p>
+                            </div>
+                        </div>
+                        <span class="font-serif font-bold text-caramel text-sm">89%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-espresso/10 dark:bg-black/30 rounded-full overflow-hidden">
+                        <div class="skill-bar h-full bg-gradient-to-r from-roast to-caramel rounded-full transition-all duration-1000" style="width: 89%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROYEK & PRAKTIK ("FRESHLY BREWED") ==================== -->
+    <section id="proyek" class="py-20 bg-cream/70 dark:bg-darkcard/40 border-y border-caramel/15">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-10 space-y-2">
+                <span class="text-xs font-bold tracking-widest uppercase text-caramel">Freshly Brewed</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso dark:text-cream">Proyek &amp; Praktik TKJ</h2>
+                <p class="text-sm text-roast/75 dark:text-latte/70 max-w-lg mx-auto">
+                    5 proyek praktikum laboratorium jaringan, server Debian, fiber/UTP, dan Arduino IoT. Klik kartu untuk melihat detail.
+                </p>
+            </div>
+
+            <!-- Filter Kategori -->
+            <div class="flex flex-wrap justify-center gap-2.5 mb-10" id="projectFilters">
+                <button data-filter="all" class="filter-btn active px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-espresso text-cream dark:bg-caramel dark:text-espresso transition-all shadow-sm">
+                    Semua
+                </button>
+                <button data-filter="jaringan" class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream dark:bg-darkcard text-espresso dark:text-latte border border-caramel/30 hover:border-caramel transition-all">
+                    Jaringan
+                </button>
+                <button data-filter="fiber" class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream dark:bg-darkcard text-espresso dark:text-latte border border-caramel/30 hover:border-caramel transition-all">
+                    Fiber &amp; UTP
+                </button>
+                <button data-filter="server" class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream dark:bg-darkcard text-espresso dark:text-latte border border-caramel/30 hover:border-caramel transition-all">
+                    Server
+                </button>
+                <button data-filter="hardware" class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream dark:bg-darkcard text-espresso dark:text-latte border border-caramel/30 hover:border-caramel transition-all">
+                    Hardware/IoT
+                </button>
+            </div>
+
+            <!-- Galeri Kartu Proyek (5 Proyek Rhafa) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projectsGrid">
+                <!-- Proyek 1 -->
+                <article class="project-card group bg-cream dark:bg-darkcard rounded-3xl overflow-hidden border border-caramel/25 shadow-coffee dark:shadow-coffee-dark cursor-pointer hover:-translate-y-1.5 transition-all"
+                         data-category="server"
+                         data-title="VLAN, DHCP Server & Web Server Debian"
+                         data-category-label="Server"
+                         data-tools="Debian Linux, ISC-DHCP-Server, Apache2, VLAN Interface"
+                         data-desc="Mengonfigurasi segmentasi VLAN pada Debian, distribusi IP otomatis via DHCP Server, serta hosting Web Server lokal untuk pengujian akses klien."
+                         data-icon="fa-solid fa-server">
+                    <div class="h-44 bg-gradient-to-br from-roast to-caramel/80 flex items-center justify-center relative overflow-hidden">
+                        <i class="fa-solid fa-server text-6xl text-cream group-hover:scale-110 transition-transform duration-300"></i>
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-cream/90 text-espresso text-[11px] font-bold">Server</span>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <h3 class="font-serif font-bold text-xl text-espresso dark:text-cream group-hover:text-caramel transition-colors">
+                            VLAN, DHCP Server &amp; Web Server Debian
+                        </h3>
+                        <p class="text-sm text-roast/80 dark:text-latte/75 line-clamp-2">
+                            Segmentasi VLAN, DHCP otomatis, dan Web Server lokal berbasis Debian.
+                        </p>
+                        <div class="pt-3 flex items-center text-xs font-bold text-caramel">
+                            <span>Lihat Detail</span>
+                            <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Proyek 2 -->
+                <article class="project-card group bg-cream dark:bg-darkcard rounded-3xl overflow-hidden border border-caramel/25 shadow-coffee dark:shadow-coffee-dark cursor-pointer hover:-translate-y-1.5 transition-all"
+                         data-category="jaringan"
+                         data-title="Topologi Jaringan di Cisco Packet Tracer"
+                         data-category-label="Jaringan"
+                         data-tools="Cisco Packet Tracer, Switch VLAN 802.1Q, Router, PDU Ping Test"
+                         data-desc="Merancang topologi jaringan multi-segmen di Cisco Packet Tracer dengan VLAN access/trunk, inter-VLAN routing, serta verifikasi konektivitas antar host."
+                         data-icon="fa-solid fa-diagram-project">
+                    <div class="h-44 bg-gradient-to-br from-espresso to-roast flex items-center justify-center relative overflow-hidden">
+                        <i class="fa-solid fa-diagram-project text-6xl text-caramel/90 group-hover:scale-110 transition-transform duration-300"></i>
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-cream/90 text-espresso text-[11px] font-bold">Jaringan</span>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <h3 class="font-serif font-bold text-xl text-espresso dark:text-cream group-hover:text-caramel transition-colors">
+                            Topologi Jaringan di Cisco Packet Tracer
+                        </h3>
+                        <p class="text-sm text-roast/80 dark:text-latte/75 line-clamp-2">
+                            Simulasi VLAN access/trunk, routing antar segmen, dan uji ping.
+                        </p>
+                        <div class="pt-3 flex items-center text-xs font-bold text-caramel">
+                            <span>Lihat Detail</span>
+                            <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Proyek 3 -->
+                <article class="project-card group bg-cream dark:bg-darkcard rounded-3xl overflow-hidden border border-caramel/25 shadow-coffee dark:shadow-coffee-dark cursor-pointer hover:-translate-y-1.5 transition-all"
+                         data-category="fiber"
+                         data-title="Crimping UTP/RJ45 & Instalasi Fiber Optic"
+                         data-category-label="Fiber & UTP"
+                         data-tools="Kabel UTP Cat5e/Cat6, RJ45 T568B, LAN Tester, Fiber Optic"
+                         data-desc="Terminasi kabel UTP/RJ45 standar T568B, pengujian kontinuitas pin 1-8 dengan LAN tester, serta instalasi dan pengecekan jalur Fiber Optic."
+                         data-icon="fa-solid fa-network-wired">
+                    <div class="h-44 bg-gradient-to-br from-espresso/90 to-caramel/70 flex items-center justify-center relative overflow-hidden">
+                        <i class="fa-solid fa-network-wired text-6xl text-cream group-hover:scale-110 transition-transform duration-300"></i>
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-cream/90 text-espresso text-[11px] font-bold">Fiber &amp; UTP</span>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <h3 class="font-serif font-bold text-xl text-espresso dark:text-cream group-hover:text-caramel transition-colors">
+                            Crimping UTP/RJ45 &amp; Instalasi Fiber Optic
+                        </h3>
+                        <p class="text-sm text-roast/80 dark:text-latte/75 line-clamp-2">
+                            Crimping T568B, uji LAN tester, dan instalasi media serat optik.
+                        </p>
+                        <div class="pt-3 flex items-center text-xs font-bold text-caramel">
+                            <span>Lihat Detail</span>
+                            <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Proyek 4 -->
+                <article class="project-card group bg-cream dark:bg-darkcard rounded-3xl overflow-hidden border border-caramel/25 shadow-coffee dark:shadow-coffee-dark cursor-pointer hover:-translate-y-1.5 transition-all"
+                         data-category="hardware"
+                         data-title="Lampu Lalu Lintas Otomatis Arduino"
+                         data-category-label="Hardware/IoT"
+                         data-tools="Arduino UNO, LED Merah/Kuning/Hijau, Resistor, C/C++"
+                         data-desc="Merakit dan memprogram siklus lampu lalu lintas otomatis (merah, kuning, hijau) menggunakan timer mikrokontroler Arduino pada papan breadboard."
+                         data-icon="fa-solid fa-traffic-light">
+                    <div class="h-44 bg-gradient-to-br from-roast to-espresso flex items-center justify-center relative overflow-hidden">
+                        <i class="fa-solid fa-traffic-light text-6xl text-caramel group-hover:scale-110 transition-transform duration-300"></i>
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-cream/90 text-espresso text-[11px] font-bold">Hardware/IoT</span>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <h3 class="font-serif font-bold text-xl text-espresso dark:text-cream group-hover:text-caramel transition-colors">
+                            Lampu Lalu Lintas Otomatis Arduino
+                        </h3>
+                        <p class="text-sm text-roast/80 dark:text-latte/75 line-clamp-2">
+                            Pengendalian urutan LED lalu lintas otomatis dengan timer Arduino.
+                        </p>
+                        <div class="pt-3 flex items-center text-xs font-bold text-caramel">
+                            <span>Lihat Detail</span>
+                            <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Proyek 5 -->
+                <article class="project-card group bg-cream dark:bg-darkcard rounded-3xl overflow-hidden border border-caramel/25 shadow-coffee dark:shadow-coffee-dark cursor-pointer hover:-translate-y-1.5 transition-all"
+                         data-category="hardware"
+                         data-title="Kontrol LED Nirkabel via HC-05 & Arduino"
+                         data-category-label="Hardware/IoT"
+                         data-tools="Arduino UNO, Modul Bluetooth HC-05, Serial UART, LED"
+                         data-desc="Mengendalikan nyala/padam LED secara nirkabel dari smartphone melalui komunikasi serial UART Bluetooth HC-05 yang terhubung ke Arduino."
+                         data-icon="fa-brands fa-bluetooth-b">
+                    <div class="h-44 bg-gradient-to-br from-caramel/80 to-espresso flex items-center justify-center relative overflow-hidden">
+                        <i class="fa-brands fa-bluetooth-b text-6xl text-cream group-hover:scale-110 transition-transform duration-300"></i>
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-cream/90 text-espresso text-[11px] font-bold">Hardware/IoT</span>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <h3 class="font-serif font-bold text-xl text-espresso dark:text-cream group-hover:text-caramel transition-colors">
+                            Kontrol LED Nirkabel via HC-05 &amp; Arduino
+                        </h3>
+                        <p class="text-sm text-roast/80 dark:text-latte/75 line-clamp-2">
+                            Kendali LED jarak jauh lewat Bluetooth HC-05 dan komunikasi serial.
+                        </p>
+                        <div class="pt-3 flex items-center text-xs font-bold text-caramel">
+                            <span>Lihat Detail</span>
+                            <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERTIFIKASI RESMI ==================== -->
+    <section id="sertifikasi" class="py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-12 space-y-2">
+                <span class="text-xs font-bold tracking-widest uppercase text-caramel">Credentials</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso dark:text-cream">Sertifikasi Resmi</h2>
+                <div class="w-16 h-1 bg-caramel mx-auto rounded-full mt-3"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="liquid-card p-6 rounded-3xl flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-2xl bg-espresso dark:bg-caramel text-cream dark:text-espresso flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono font-semibold text-caramel">15 November 2025</span>
+                        <h3 class="font-serif font-bold text-lg text-espresso dark:text-cream mt-0.5">Pelatihan Koding dan Kecerdasan Artificial (KKA)</h3>
+                    </div>
+                </div>
+
+                <div class="liquid-card p-6 rounded-3xl flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-2xl bg-espresso dark:bg-caramel text-cream dark:text-espresso flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono font-semibold text-caramel">24 Agustus 2026</span>
+                        <h3 class="font-serif font-bold text-lg text-espresso dark:text-cream mt-0.5">Cyber Security Dasar — ID-Networkers</h3>
+                    </div>
+                </div>
+
+                <div class="liquid-card p-6 rounded-3xl flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-2xl bg-espresso dark:bg-caramel text-cream dark:text-espresso flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-coins"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono font-semibold text-caramel">29 Agustus 2026</span>
+                        <h3 class="font-serif font-bold text-lg text-espresso dark:text-cream mt-0.5">Pelatihan Murid Nasional Keuangan</h3>
+                    </div>
+                </div>
+
+                <div class="liquid-card p-6 rounded-3xl flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-2xl bg-espresso dark:bg-caramel text-cream dark:text-espresso flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-sparkles"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono font-semibold text-caramel">01 November 2026</span>
+                        <h3 class="font-serif font-bold text-lg text-espresso dark:text-cream mt-0.5">Gemini Certified Student</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PENDIDIKAN & PERJALANAN (TIMELINE) ==================== -->
+    <section id="perjalanan" class="py-20 bg-cream/70 dark:bg-darkcard/40 border-t border-caramel/15">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-14 space-y-2">
+                <span class="text-xs font-bold tracking-widest uppercase text-caramel">Roasting Journey</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso dark:text-cream">Pendidikan &amp; Perjalanan</h2>
+                <div class="w-16 h-1 bg-caramel mx-auto rounded-full mt-3"></div>
+            </div>
+
+            <!-- Timeline Vertikal -->
+            <div class="relative border-l-2 border-caramel/40 ml-4 sm:ml-6 space-y-10 pl-8 sm:pl-10">
+                <!-- Item 1 -->
+                <div class="relative">
+                    <span class="absolute -left-[41px] sm:-left-[49px] top-1 w-5 h-5 rounded-full bg-caramel border-4 border-oatmilk dark:border-darkbg shadow"></span>
+                    <div class="bg-cream dark:bg-darkcard p-6 rounded-2xl border border-caramel/25 shadow-coffee dark:shadow-coffee-dark">
+                        <span class="inline-block px-3 py-1 rounded-full bg-oatmilk dark:bg-darkbg text-caramel text-xs font-bold mb-2">
+                            2025 – 2028 &bull; Kelas 11 (XI)
+                        </span>
+                        <h3 class="font-serif font-bold text-xl text-espresso dark:text-cream">SMK Plus Pelita Nusantara</h3>
+                        <p class="text-xs font-semibold text-roast/70 dark:text-latte/60 mb-3">Teknik Komputer &amp; Jaringan (TKJ)</p>
+                        <p class="text-sm text-roast/85 dark:text-latte/80 leading-relaxed">
+                            Mendalami topologi Cisco Packet Tracer &amp; VLAN, DHCP &amp; Web Server Debian, instalasi UTP/RJ45 &amp; Fiber Optic, serta proyek Arduino Traffic Light &amp; HC-05.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative">
+                    <span class="absolute -left-[41px] sm:-left-[49px] top-1 w-5 h-5 rounded-full bg-espresso dark:bg-latte border-4 border-oatmilk dark:border-darkbg shadow"></span>
+                    <div class="bg-cream dark:bg-darkcard p-6 rounded-2xl border border-caramel/25 shadow-coffee dark:shadow-coffee-dark">
+                        <span class="inline-block px-3 py-1 rounded-full bg-oatmilk dark:bg-darkbg text-roast/80 dark:text-latte/80 text-xs font-bold mb-2">
+                            2022 – 2025
+                        </span>
+                        <h3 class="font-serif font-bold text-xl text-espresso dark:text-cream">SMP Negeri 3 Citeureup</h3>
+                        <p class="text-xs font-semibold text-roast/70 dark:text-latte/60 mb-3">Sekolah Menengah Pertama</p>
+                        <p class="text-sm text-roast/85 dark:text-latte/80 leading-relaxed">
+                            Membangun kedisiplinan belajar, kerja sama kelompok, dan ketertarikan awal terhadap komputer serta teknologi informasi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="relative">
+                    <span class="absolute -left-[41px] sm:-left-[49px] top-1 w-5 h-5 rounded-full bg-roast dark:bg-caramel border-4 border-oatmilk dark:border-darkbg shadow"></span>
+                    <div class="bg-cream dark:bg-darkcard p-6 rounded-2xl border border-caramel/25 shadow-coffee dark:shadow-coffee-dark">
+                        <span class="inline-block px-3 py-1 rounded-full bg-oatmilk dark:bg-darkbg text-roast/80 dark:text-latte/80 text-xs font-bold mb-2">
+                            2016 – 2022
+                        </span>
+                        <h3 class="font-serif font-bold text-xl text-espresso dark:text-cream">SD Negeri 1 Citeureup</h3>
+                        <p class="text-xs font-semibold text-roast/70 dark:text-latte/60 mb-3">Sekolah Dasar</p>
+                        <p class="text-sm text-roast/85 dark:text-latte/80 leading-relaxed">
+                            Fondasi pendidikan dasar di Citeureup, Kabupaten Bogor.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KONTAK ("ORDER A COFFEE / LET'S CONNECT") ==================== -->
+    <section id="kontak" class="py-20 border-t border-caramel/15">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-12 space-y-2">
+                <span class="text-xs font-bold tracking-widest uppercase text-caramel">Order a Coffee / Let's Connect</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso dark:text-cream">Mari Terhubung</h2>
+                <p class="text-sm text-roast/75 dark:text-latte/70 max-w-md mx-auto">
+                    Terbuka untuk undangan PKL / magang, diskusi jaringan, atau kolaborasi proyek TKJ.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Info Kontak & Sosial Media -->
+                <div class="lg:col-span-5 bg-espresso dark:bg-darkcard text-cream rounded-3xl p-8 border border-caramel/30 shadow-coffee flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-caramel/20 text-caramel flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-mug-hot"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold">Kontak Rhafa</h3>
+                        <p class="text-xs text-latte/75 leading-relaxed">
+                            TTL: Bogor, 20-04-2010 &bull; Citeureup, Karang Asem Timur 01/05 No 38
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm text-latte bg-white/5 px-3.5 py-2.5 rounded-2xl">
+                            <span class="truncate"><i class="fa-brands fa-whatsapp text-caramel mr-2"></i><span class="copy-val">0858-8007-0370</span></span>
+                            <button type="button" class="copy-btn px-2.5 py-1 rounded-lg bg-caramel/20 text-caramel hover:bg-caramel hover:text-espresso text-xs font-semibold transition">Salin</button>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm text-latte bg-white/5 px-3.5 py-2.5 rounded-2xl">
+                            <span class="truncate"><i class="fa-solid fa-envelope text-caramel mr-2"></i><span class="copy-val">rhafaaldafa@gmail.com</span></span>
+                            <button type="button" class="copy-btn px-2.5 py-1 rounded-lg bg-caramel/20 text-caramel hover:bg-caramel hover:text-espresso text-xs font-semibold transition">Salin</button>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm text-latte bg-white/5 px-3.5 py-2.5 rounded-2xl">
+                            <span class="truncate"><i class="fa-brands fa-instagram text-caramel mr-2"></i><span class="copy-val">@_rhfaal_</span></span>
+                            <button type="button" class="copy-btn px-2.5 py-1 rounded-lg bg-caramel/20 text-caramel hover:bg-caramel hover:text-espresso text-xs font-semibold transition">Salin</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Kontak Interaktif -->
+                <div class="lg:col-span-7 bg-cream dark:bg-darkcard rounded-3xl p-8 border border-caramel/25 shadow-coffee dark:shadow-coffee-dark">
+                    <form id="contactForm" class="space-y-5">
+                        <div>
+                            <label for="name" class="block text-xs font-bold uppercase tracking-wider text-roast dark:text-latte mb-2">Nama Lengkap</label>
+                            <input type="text" id="name" required placeholder="Contoh: Budi Santoso"
+                                   class="w-full px-4 py-3 rounded-xl bg-oatmilk dark:bg-darkbg border border-caramel/30 focus:border-caramel focus:outline-none text-sm transition-colors">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-xs font-bold uppercase tracking-wider text-roast dark:text-latte mb-2">Alamat Email</label>
+                            <input type="email" id="email" required placeholder="nama@email.com"
+                                   class="w-full px-4 py-3 rounded-xl bg-oatmilk dark:bg-darkbg border border-caramel/30 focus:border-caramel focus:outline-none text-sm transition-colors">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-xs font-bold uppercase tracking-wider text-roast dark:text-latte mb-2">Pesan</label>
+                            <textarea id="message" rows="4" required placeholder="Tulis pesan, undangan PKL, atau ajakan kolaborasi di sini..."
+                                      class="w-full px-4 py-3 rounded-xl bg-oatmilk dark:bg-darkbg border border-caramel/30 focus:border-caramel focus:outline-none text-sm transition-colors resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-espresso dark:bg-caramel text-cream dark:text-espresso font-semibold text-sm hover:bg-roast dark:hover:bg-latte transition-all shadow-md flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Kirim Pesan</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="py-8 bg-oatmilk dark:bg-darkbg border-t border-caramel/20 text-center">
+        <div class="max-w-6xl mx-auto px-4 space-y-2">
+            <p class="font-serif font-bold text-espresso dark:text-cream text-lg">
+                Rhaf<span class="text-caramel">.net</span>
+            </p>
+            <p class="text-xs text-roast/75 dark:text-latte/70">
+                &copy; 2026 Rhafa Rayhan Al-Daffa &mdash; SMK Plus Pelita Nusantara (Teknik Komputer &amp; Jaringan).
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DETAIL PROYEK ==================== -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/70 backdrop-blur-sm">
+        <div class="bg-cream dark:bg-darkcard w-full max-w-lg rounded-3xl border border-caramel/40 shadow-2xl overflow-hidden transform transition-all">
+            <div class="p-6 bg-espresso dark:bg-darkbg text-cream flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-caramel/20 text-caramel flex items-center justify-center">
+                        <i id="modalIcon" class="fa-solid fa-diagram-project"></i>
+                    </div>
+                    <div>
+                        <span id="modalCategory" class="text-[10px] font-bold uppercase tracking-widest text-caramel">Kategori</span>
+                        <h3 id="modalTitle" class="font-serif font-bold text-lg leading-tight">Judul Proyek</h3>
+                    </div>
+                </div>
+                <button id="closeModal" aria-label="Tutup Modal" class="w-8 h-8 rounded-full bg-white/10 hover:bg-caramel hover:text-espresso flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-caramel mb-1">Deskripsi Proyek</h4>
+                    <p id="modalDesc" class="text-sm text-roast dark:text-latte/90 leading-relaxed"></p>
+                </div>
+                <div class="bg-oatmilk dark:bg-darkbg p-4 rounded-2xl border border-caramel/20">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-roast/70 dark:text-latte/60 mb-1">Alat &amp; Teknologi</h4>
+                    <p id="modalTools" class="text-sm font-semibold text-espresso dark:text-cream"></p>
+                </div>
+                <div class="pt-2 flex justify-end">
+                    <button id="closeModalBtn" class="px-5 py-2.5 rounded-full bg-espresso dark:bg-caramel text-cream dark:text-espresso text-xs font-semibold hover:opacity-90 transition-opacity">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-5 py-3.5 rounded-2xl bg-espresso text-cream border border-caramel shadow-xl">
+        <i class="fa-solid fa-circle-check text-caramel text-lg"></i>
+        <span id="toastText" class="text-sm font-medium">Pesan berhasil dikirim! Terima kasih sudah menghubungi.</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // 1. Toggle Light (Latte) / Dark (Espresso) Mode
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+        const htmlEl = document.documentElement;
+
+        function updateThemeUI(isDark) {
+            if (isDark) {
+                htmlEl.classList.add('dark');
+                themeIcon.className = 'fa-solid fa-sun text-caramel';
+                themeText.textContent = 'Latte Mode';
+            } else {
+                htmlEl.classList.remove('dark');
+                themeIcon.className = 'fa-solid fa-moon text-caramel';
+                themeText.textContent = 'Espresso Mode';
+            }
+        }
+
+        const savedTheme = localStorage.getItem('rhafnet-theme');
+        updateThemeUI(savedTheme === 'dark');
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = !htmlEl.classList.contains('dark');
+            localStorage.setItem('rhafnet-theme', isDark ? 'dark' : 'light');
+            updateThemeUI(isDark);
+        });
+
+        // 2. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars text-base' : 'fa-solid fa-xmark text-base';
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.className = 'fa-solid fa-bars text-base';
+            });
+        });
+
+        // 2b. Liquid Glass Navbar: Specular Shine & Sliding Liquid Pill
+        const liquidNavBar = document.getElementById('liquidNavBar');
+        const desktopNav = document.getElementById('desktopNav');
+        const navPill = document.getElementById('navPill');
+        const navLinks = document.querySelectorAll('#desktopNav .nav-link');
+        let activeNavLink = navLinks[0];
+
+        if (liquidNavBar) {
+            liquidNavBar.addEventListener('mousemove', (e) => {
+                const rect = liquidNavBar.getBoundingClientRect();
+                liquidNavBar.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                liquidNavBar.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        }
+
+        function movePillTo(el) {
+            if (!el || !navPill || !desktopNav) return;
+            const navRect = desktopNav.getBoundingClientRect();
+            const elRect = el.getBoundingClientRect();
+            if (elRect.width === 0) return;
+            navPill.style.width = `${elRect.width}px`;
+            navPill.style.transform = `translateX(${elRect.left - navRect.left}px)`;
+            navPill.style.opacity = '1';
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('mouseenter', () => movePillTo(link));
+            link.addEventListener('click', () => {
+                activeNavLink = link;
+                movePillTo(link);
+            });
+        });
+        if (desktopNav) {
+            desktopNav.addEventListener('mouseleave', () => movePillTo(activeNavLink));
+        }
+
+        window.addEventListener('load', () => movePillTo(activeNavLink));
+        window.addEventListener('resize', () => movePillTo(activeNavLink));
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const matched = document.querySelector(`#desktopNav .nav-link[data-section="${entry.target.id}"]`);
+                    if (matched) {
+                        activeNavLink = matched;
+                        movePillTo(matched);
+                    }
+                }
+            });
+        }, { rootMargin: '-40% 0px -50% 0px' });
+
+        document.querySelectorAll('section[id]').forEach(sec => sectionObserver.observe(sec));
+
+        // 2c. Upload Pas Foto Lokal (Preview)
+        const avatarInput = document.getElementById('avatarInput');
+        const avatarPreview = document.getElementById('avatarPreview');
+        const avatarPlaceholder = document.getElementById('avatarPlaceholder');
+        avatarInput?.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                if (typeof ev.target?.result === 'string' && avatarPreview) {
+                    avatarPreview.src = ev.target.result;
+                    avatarPreview.classList.remove('hidden');
+                    avatarPlaceholder?.classList.add('hidden');
+                    showToast('Pas foto berhasil dimuat.');
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // 3. Animasi Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 4. Filter Proyek
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-espresso', 'text-cream', 'dark:bg-caramel', 'dark:text-espresso');
+                    b.classList.add('bg-cream', 'dark:bg-darkcard', 'text-espresso', 'dark:text-latte', 'border', 'border-caramel/30');
+                });
+                btn.classList.add('bg-espresso', 'text-cream', 'dark:bg-caramel', 'dark:text-espresso');
+                btn.classList.remove('bg-cream', 'dark:bg-darkcard', 'text-espresso', 'dark:text-latte', 'border', 'border-caramel/30');
+
+                const filter = btn.dataset.filter;
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 5. Modal Detail Proyek
+        const modal = document.getElementById('projectModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalCategory = document.getElementById('modalCategory');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalTools = document.getElementById('modalTools');
+        const modalIcon = document.getElementById('modalIcon');
+
+        projectCards.forEach(card => {
+            card.addEventListener('click', () => {
+                modalTitle.textContent = card.dataset.title;
+                modalCategory.textContent = card.dataset.categoryLabel;
+                modalDesc.textContent = card.dataset.desc;
+                modalTools.textContent = card.dataset.tools;
+                modalIcon.className = card.dataset.icon;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            });
+        });
+
+        function closeModalFunc() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        document.getElementById('closeModal').addEventListener('click', closeModalFunc);
+        document.getElementById('closeModalBtn').addEventListener('click', closeModalFunc);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModalFunc();
+        });
+
+        // 6. Toast & Salin Kontak + Form
+        const contactForm = document.getElementById('contactForm');
+        const toast = document.getElementById('toast');
+        const toastText = document.getElementById('toastText');
+        let toastTimer = null;
+
+        function showToast(msg) {
+            toastText.textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const val = btn.closest('div')?.querySelector('.copy-val')?.textContent?.trim();
+                if (!val) return;
+                const ta = document.createElement('textarea');
+                ta.value = val;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(`Disalin: ${val}`);
+                } catch (_) {
+                    showToast('Gagal menyalin.');
+                }
+                document.body.removeChild(ta);
+            });
+        });
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            contactForm.reset();
+            showToast('Pesan berhasil dikirim! Terima kasih sudah menghubungi.');
+        });
+    </script>
+</body>
+</html>
